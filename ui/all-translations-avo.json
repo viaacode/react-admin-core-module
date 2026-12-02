@@ -8623,6 +8623,26 @@
     "id": "",
     "app": "AVO",
     "component": "ADMIN_CORE",
+    "location": "modules/content-page/components/blocks/block-i-frame/block-i-frame",
+    "key": "deze-inhoud-wordt-aangeboden-door-een-externe-dienst-aanvaard-de-statistische-en-marketing-cookies-om-ze-te-bekijken",
+    "language": "nl",
+    "value": "Deze inhoud wordt aangeboden door een externe dienst. Aanvaard de statistische en marketing cookies om ze te bekijken.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "AVO",
+    "component": "ADMIN_CORE",
+    "location": "modules/content-page/components/blocks/block-i-frame/block-i-frame",
+    "key": "cookie-instellingen-aanpassen",
+    "language": "nl",
+    "value": "Cookie-instellingen aanpassen",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "AVO",
+    "component": "ADMIN_CORE",
     "location": "admin/content-block/helpers/generators/image",
     "key": "afbeelding",
     "language": "nl",
@@ -18697,6 +18717,16 @@
     "key": "publiceren-naar-klascement",
     "language": "nl",
     "value": "Publiceer naar KlasCement",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "AVO",
+    "component": "FRONTEND",
+    "location": "collection/components/collection-or-bundle-edit-marcom",
+    "key": "reeds-gepubliceerd-naar-klascement",
+    "language": "nl",
+    "value": "Reeds gepubliceerd naar KlasCement",
     "value_type": "TEXT"
   },
   {
