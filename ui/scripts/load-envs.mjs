@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseEnv } from 'node:util';
 
+const OP_ACCOUNT = 'studiohyperdrive.1password.com';
 
 const [opItem, ...rest] = process.argv.slice(2);
 let overrideEnvFile;
@@ -19,15 +20,26 @@ if (rest[0] === '--overrides') {
 }
 const command = rest;
 if (!opItem || !command.length || overrideEnvFile === '') {
-	console.error('Usage: node ./scripts/load-envs.mjs <1password item name> [--overrides <env file>] <command> [args...]');
+	console.error(
+		'Usage: node ./scripts/load-envs.mjs <1password item name> [--overrides <env file>] <command> [args...]'
+	);
 	process.exit(1);
 }
 
-const localEnv = overrideEnvFile && existsSync(overrideEnvFile) ? parseEnv(readFileSync(overrideEnvFile, 'utf8')) : {};
+const localEnv =
+	overrideEnvFile && existsSync(overrideEnvFile)
+		? parseEnv(readFileSync(overrideEnvFile, 'utf8'))
+		: {};
 
-const item = JSON.parse(execFileSync('op', ['item', 'get', opItem, '--format', 'json'], { encoding: 'utf8' }));
+const item = JSON.parse(
+	execFileSync('op', ['item', 'get', opItem, '--account', OP_ACCOUNT, '--format', 'json'], {
+		encoding: 'utf8',
+	})
+);
 
-const fields = item.fields.filter((field) => !field.purpose && field.label && !(field.label in localEnv));
+const fields = item.fields.filter(
+	(field) => !field.purpose && field.label && !(field.label in localEnv)
+);
 
 // Concealed fields are passed as secret references, so op run resolves and masks them in the output
 const envRefs = fields
@@ -37,18 +49,24 @@ const envRefs = fields
 
 // Plain text fields are not secret, pass them as is so they are not masked
 const plainEnv = Object.fromEntries(
-	fields.filter((field) => field.type !== 'CONCEALED').map((field) => [field.label, field.value ?? '']),
+	fields
+		.filter((field) => field.type !== 'CONCEALED')
+		.map((field) => [field.label, field.value ?? ''])
 );
 
 const tempDir = mkdtempSync(join(tmpdir(), 'load-envs-'));
 const envFile = join(tempDir, '.env');
 writeFileSync(envFile, envRefs);
 
-const child = spawn('op', ['run', `--env-file=${envFile}`, '--', ...command], {
-	stdio: 'inherit',
-	// Passed outside the env file, op run would otherwise override them
-	env: { ...process.env, ...plainEnv, ...localEnv },
-});
+const child = spawn(
+	'op',
+	['run', '--account', OP_ACCOUNT, `--env-file=${envFile}`, '--', ...command],
+	{
+		stdio: 'inherit',
+		// Passed outside the env file, op run would otherwise override them
+		env: { ...process.env, ...plainEnv, ...localEnv },
+	}
+);
 
 for (const signal of ['SIGINT', 'SIGTERM']) {
 	process.on(signal, () => child.kill(signal));
