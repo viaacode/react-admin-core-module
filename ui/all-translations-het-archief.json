@@ -27804,49 +27804,49 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/search/search-page",
-    "key": "er-ging-iets-mis",
+    "key": "de-zoek-url-is-ongeldig",
     "language": "nl",
-    "value": "Er ging iets mis",
-    "value_type": "TEXT"
+    "value": "De zoek-URL is ongeldig",
+    "value_type": "HTML"
   },
   {
     "id": "",
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/search/search-page",
-    "key": "er-ging-iets-mis",
+    "key": "de-zoek-url-is-ongeldig",
     "language": "en",
-    "value": "Er ging iets mis",
-    "value_type": "TEXT"
+    "value": "De zoek-URL is ongeldig",
+    "value_type": "HTML"
   },
   {
     "id": "",
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/search/search-page",
-    "key": "het-selecteren-van-alle-resultaten-is-mislukt",
+    "key": "de-filters-filters-in-de-url-konden-niet-gelezen-worden-en-werden-genegeerd",
     "language": "nl",
-    "value": "Het selecteren van alle resultaten is mislukt",
-    "value_type": "TEXT"
+    "value": "Deze filters in de URL konden niet gelezen worden en werden genegeerd: {{filters}}",
+    "value_type": "HTML"
   },
   {
     "id": "",
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/search/search-page",
-    "key": "het-selecteren-van-alle-resultaten-is-mislukt",
+    "key": "de-filters-filters-in-de-url-konden-niet-gelezen-worden-en-werden-genegeerd",
     "language": "en",
-    "value": "Het selecteren van alle resultaten is mislukt",
-    "value_type": "TEXT"
+    "value": "Deze filters in de URL konden niet gelezen worden en werden genegeerd: {{filters}}",
+    "value_type": "HTML"
   },
   {
     "id": "",
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/search/search-page",
-    "key": "1-object-is-toegevoegd-aan-de-map-folders",
+    "key": "de-selectie-is-toegevoegd-aan-de-mappen-of-deelcollecties-folders",
     "language": "nl",
-    "value": "1 object is toegevoegd aan de map {{folders}}",
+    "value": "De selectie is toegevoegd aan de mappen of deelcollecties: {{folders}}.",
     "value_type": "HTML"
   },
   {
@@ -27854,9 +27854,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/search/search-page",
-    "key": "1-object-is-toegevoegd-aan-de-map-folders",
+    "key": "de-selectie-is-toegevoegd-aan-de-mappen-of-deelcollecties-folders",
     "language": "en",
-    "value": "1 object is toegevoegd aan de map {{folders}}",
+    "value": "De selectie is toegevoegd aan de mappen of deelcollecties: {{folders}}.",
     "value_type": "HTML"
   },
   {
@@ -27864,9 +27864,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/search/search-page",
-    "key": "1-object-is-toegevoegd-aan-de-mappen-folders",
+    "key": "de-selectie-is-toegevoegd-aan-de-mappen-folders",
     "language": "nl",
-    "value": "1 object is toegevoegd aan de mappen {{folders}}",
+    "value": "De selectie is toegevoegd aan de mappen: {{folders}}.",
     "value_type": "HTML"
   },
   {
@@ -27874,49 +27874,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/search/search-page",
-    "key": "1-object-is-toegevoegd-aan-de-mappen-folders",
+    "key": "de-selectie-is-toegevoegd-aan-de-mappen-folders",
     "language": "en",
-    "value": "1 object is toegevoegd aan de mappen {{folders}}",
-    "value_type": "HTML"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/search/search-page",
-    "key": "count-objecten-zijn-toegevoegd-aan-de-map-folders",
-    "language": "nl",
-    "value": "{{count}} objecten zijn toegevoegd aan de map {{folders}}",
-    "value_type": "HTML"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/search/search-page",
-    "key": "count-objecten-zijn-toegevoegd-aan-de-map-folders",
-    "language": "en",
-    "value": "{{count}} objecten zijn toegevoegd aan de map {{folders}}",
-    "value_type": "HTML"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/search/search-page",
-    "key": "count-objecten-zijn-toegevoegd-aan-de-mappen-folders",
-    "language": "nl",
-    "value": "{{count}} objecten zijn toegevoegd aan de mappen {{folders}}",
-    "value_type": "HTML"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/search/search-page",
-    "key": "count-objecten-zijn-toegevoegd-aan-de-mappen-folders",
-    "language": "en",
-    "value": "{{count}} objecten zijn toegevoegd aan de mappen {{folders}}",
+    "value": "De selectie is toegevoegd aan de mappen: {{folders}}.",
     "value_type": "HTML"
   },
   {
@@ -28024,9 +27984,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/search/search-page",
-    "key": "objecten-bewaard",
+    "key": "selectie-bewaard",
     "language": "nl",
-    "value": "Objecten bewaard",
+    "value": "Selectie bewaard",
     "value_type": "HTML"
   },
   {
@@ -28034,9 +27994,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/search/search-page",
-    "key": "objecten-bewaard",
+    "key": "selectie-bewaard",
     "language": "en",
-    "value": "Objecten bewaard",
+    "value": "Selectie bewaard",
     "value_type": "HTML"
   },
   {
@@ -28097,6 +28057,26 @@
     "key": "count-objecten-bestaan-niet-meer-of-zijn-niet-meer-beschikbaar-en-werden-overgeslagen",
     "language": "en",
     "value": "{{count}} objecten bestaan niet meer of zijn niet meer beschikbaar en werden overgeslagen.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/search/search-page",
+    "key": "count-objecten-van-een-andere-organisatie-werden-niet-aan-de-deelcollecties-toegevoegd",
+    "language": "nl",
+    "value": "{{count}} objecten van een andere organisatie werden niet aan de deelcollecties toegevoegd.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/search/search-page",
+    "key": "count-objecten-van-een-andere-organisatie-werden-niet-aan-de-deelcollecties-toegevoegd",
+    "language": "en",
+    "value": "{{count}} objecten van een andere organisatie werden niet aan de deelcollecties toegevoegd.",
     "value_type": "HTML"
   },
   {
@@ -29697,6 +29677,26 @@
     "key": "bronvermelding",
     "language": "en",
     "value": "Source citation",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/utils/folders",
+    "key": "favorieten",
+    "language": "nl",
+    "value": "Favorieten",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/utils/folders",
+    "key": "favorieten",
+    "language": "en",
+    "value": "Favorieten",
     "value_type": "TEXT"
   },
   {
@@ -33304,9 +33304,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/cp/const/index",
-    "key": "organisatiemappen",
+    "key": "deelcollecties",
     "language": "nl",
-    "value": "Organisatiemappen",
+    "value": "Deelcollecties",
     "value_type": "TEXT"
   },
   {
@@ -33314,9 +33314,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/cp/const/index",
-    "key": "organisatiemappen",
+    "key": "deelcollecties",
     "language": "en",
-    "value": "Organisatiemappen",
+    "value": "Deelcollecties",
     "value_type": "TEXT"
   },
   {
@@ -34726,7 +34726,7 @@
     "location": "modules/ie-objects/utils/get-ie-object-rights-status",
     "key": "public-domain-external-link",
     "language": "nl",
-    "value": "https://creativecommons.org/publicdomain/mark/1.0/deed.nl",
+    "value": "https://hetarchief.be/vragen?item=%2Fhoe-zit-het-met-de-rechten-op-het-materiaal&label=Rechten+en+gebruik",
     "value_type": "TEXT"
   },
   {
@@ -34736,7 +34736,7 @@
     "location": "modules/ie-objects/utils/get-ie-object-rights-status",
     "key": "public-domain-external-link",
     "language": "en",
-    "value": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "value": "https://hetarchief.be/en/questions?item=%2Fwhat-about-rights-on-the-material&label=Rights+and+usage",
     "value_type": "TEXT"
   },
   {
@@ -34746,7 +34746,7 @@
     "location": "modules/ie-objects/utils/get-ie-object-rights-status",
     "key": "public-domain-internal-link",
     "language": "nl",
-    "value": "https://hetarchief.be/vragen?item=%2Fwat-kan-ik-met-het-materiaal-dat-ik-gevonden-heb-doen-mag-ik-het-kopieren-of-doorsturen&label=Rechten%20en%20gebruik",
+    "value": "https://creativecommons.org/publicdomain/mark/1.0/deed.nl",
     "value_type": "TEXT"
   },
   {
@@ -34756,7 +34756,7 @@
     "location": "modules/ie-objects/utils/get-ie-object-rights-status",
     "key": "public-domain-internal-link",
     "language": "en",
-    "value": "https://hetarchief.be/en/questions?label=Rights+and+usage&item=%2Fwhat-can-i-do-with-the-material-i-find-can-i-copy-or-share-it",
+    "value": "https://creativecommons.org/publicdomain/mark/1.0",
     "value_type": "TEXT"
   },
   {
@@ -34786,7 +34786,7 @@
     "location": "modules/ie-objects/utils/get-ie-object-rights-status",
     "key": "copyright-undetermined-external-link",
     "language": "nl",
-    "value": "https://creativecommons.org/publicdomain/mark/1.0/deed.nl",
+    "value": "https://hetarchief.be/vragen?item=%2Fhoe-zit-het-met-de-rechten-op-het-materiaal&label=Rechten+en+gebruik",
     "value_type": "TEXT"
   },
   {
@@ -34796,7 +34796,7 @@
     "location": "modules/ie-objects/utils/get-ie-object-rights-status",
     "key": "copyright-undetermined-external-link",
     "language": "en",
-    "value": "https://creativecommons.org/publicdomain/mark/1.0",
+    "value": "https://hetarchief.be/en/questions?item=%2Fwhat-about-rights-on-the-material&label=Rights+and+usage",
     "value_type": "TEXT"
   },
   {
@@ -34806,7 +34806,7 @@
     "location": "modules/ie-objects/utils/get-ie-object-rights-status",
     "key": "copyright-undetermined-internal-link",
     "language": "nl",
-    "value": "https://creativecommons.org/publicdomain/mark/1.0/deed.nl",
+    "value": "https://rightsstatements.org/page/UND/1.0/?language=nl",
     "value_type": "TEXT"
   },
   {
@@ -34816,7 +34816,47 @@
     "location": "modules/ie-objects/utils/get-ie-object-rights-status",
     "key": "copyright-undetermined-internal-link",
     "language": "en",
-    "value": "https://creativecommons.org/publicdomain/mark/1.0",
+    "value": "https://rightsstatements.org/page/UND/1.0/",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/ie-objects/utils/get-ie-object-source-attribution",
+    "key": "geen-rechteninformatie-beschikbaar",
+    "language": "nl",
+    "value": "geen rechteninformatie beschikbaar",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/ie-objects/utils/get-ie-object-source-attribution",
+    "key": "geen-rechteninformatie-beschikbaar",
+    "language": "en",
+    "value": "geen rechteninformatie beschikbaar",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/const/rights-filter",
+    "key": "publiek-domein",
+    "language": "nl",
+    "value": "Publiek domein",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/const/rights-filter",
+    "key": "publiek-domein",
+    "language": "en",
+    "value": "Public domain",
     "value_type": "TEXT"
   },
   {
@@ -36384,26 +36424,6 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/visitor-space/const/rights-filter",
-    "key": "publiek-domein",
-    "language": "nl",
-    "value": "Publiek domein",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/visitor-space/const/rights-filter",
-    "key": "publiek-domein",
-    "language": "en",
-    "value": "Public domain",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/visitor-space/const/rights-filter",
     "key": "niet-auteursrechtelijk-beschermd-met-contractuele-voorwaarden",
     "language": "nl",
     "value": "Niet auteursrechtelijk beschermd met contractuele voorwaarden",
@@ -37023,26 +37043,6 @@
     "id": "",
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
-    "location": "modules/account/components/create-folder-button/create-folder-button",
-    "key": "nieuwe-organisatiemap-aanmaken",
-    "language": "nl",
-    "value": "Nieuwe organisatiemap aanmaken",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/account/components/create-folder-button/create-folder-button",
-    "key": "nieuwe-organisatiemap-aanmaken",
-    "language": "en",
-    "value": "Nieuwe organisatiemap aanmaken",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
     "location": "pages/account/mijn-mappen/folder-slug/index",
     "key": "nieuwe-map-aanmaken",
     "language": "nl",
@@ -37197,26 +37197,6 @@
     "key": "nieuwe-map",
     "language": "en",
     "value": "New folder",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/account/components/create-folder-button/create-folder-button",
-    "key": "deze-map-is-een-organisatiemap",
-    "language": "nl",
-    "value": "Deze map is een organisatiemap",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/account/components/create-folder-button/create-folder-button",
-    "key": "deze-map-is-een-organisatiemap",
-    "language": "en",
-    "value": "Deze map is een organisatiemap",
     "value_type": "TEXT"
   },
   {
@@ -37544,9 +37524,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/account/components/folder-level-disclaimer/folder-level-disclaimer",
-    "key": "deze-mappen-behoren-tot-de-organisatie-en-worden-gedeeld-met-alle-beheerders-van-je-organisatie-a-href-url-klik-hier-voor-je-persoonlijke-mappen-a",
+    "key": "delen-van-je-bezoekerstool-waartoe-je-bezoekers-gedeeltelijke-toegang-kan-geven-alle-cp-admins-van-organisation-zien-en-beheren-dezelfde-deelcollecties",
     "language": "nl",
-    "value": "Deze mappen behoren tot de organisatie en worden gedeeld met alle beheerders van je organisatie. <a href=\"{{url}}\">Klik hier voor je persoonlijke mappen.</a>",
+    "value": "Delen van je bezoekerstool waartoe je bezoekers gedeeltelijke toegang kan geven. Alle CP admins van {{organisation}} zien en beheren dezelfde deelcollecties.",
     "value_type": "HTML"
   },
   {
@@ -37554,9 +37534,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/account/components/folder-level-disclaimer/folder-level-disclaimer",
-    "key": "deze-mappen-behoren-tot-de-organisatie-en-worden-gedeeld-met-alle-beheerders-van-je-organisatie-a-href-url-klik-hier-voor-je-persoonlijke-mappen-a",
+    "key": "delen-van-je-bezoekerstool-waartoe-je-bezoekers-gedeeltelijke-toegang-kan-geven-alle-cp-admins-van-organisation-zien-en-beheren-dezelfde-deelcollecties",
     "language": "en",
-    "value": "Deze mappen behoren tot de organisatie en worden gedeeld met alle beheerders van je organisatie. <a href=\"{{url}}\">Klik hier voor je persoonlijke mappen.</a>",
+    "value": "Delen van je bezoekerstool waartoe je bezoekers gedeeltelijke toegang kan geven. Alle CP admins van {{organisation}} zien en beheren dezelfde deelcollecties.",
     "value_type": "HTML"
   },
   {
@@ -37564,9 +37544,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/account/components/folder-level-disclaimer/folder-level-disclaimer",
-    "key": "deze-mappen-zijn-persoonlijk-a-href-url-klik-hier-voor-de-mappen-van-je-organisatie-a",
+    "key": "deze-mappen-zijn-persoonlijk-a-href-url-klik-hier-voor-de-deelcollecties-van-je-organisatie-a",
     "language": "nl",
-    "value": "Deze mappen zijn persoonlijk. <a href=\"{{url}}\">Klik hier voor de mappen van je organisatie.</a>",
+    "value": "Deze mappen zijn persoonlijk. <a href=\"{{url}}\">Klik hier voor de deelcollecties van je organisatie.</a>",
     "value_type": "HTML"
   },
   {
@@ -37574,9 +37554,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/account/components/folder-level-disclaimer/folder-level-disclaimer",
-    "key": "deze-mappen-zijn-persoonlijk-a-href-url-klik-hier-voor-de-mappen-van-je-organisatie-a",
+    "key": "deze-mappen-zijn-persoonlijk-a-href-url-klik-hier-voor-de-deelcollecties-van-je-organisatie-a",
     "language": "en",
-    "value": "Deze mappen zijn persoonlijk. <a href=\"{{url}}\">Klik hier voor de mappen van je organisatie.</a>",
+    "value": "Deze mappen zijn persoonlijk. <a href=\"{{url}}\">Klik hier voor de deelcollecties van je organisatie.</a>",
     "value_type": "HTML"
   },
   {
@@ -37584,9 +37564,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/account/components/folder-overview/folder-overview",
-    "key": "organisatiemappen",
+    "key": "deelcollecties",
     "language": "nl",
-    "value": "Organisatiemappen",
+    "value": "Deelcollecties",
     "value_type": "TEXT"
   },
   {
@@ -37594,9 +37574,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/account/components/folder-overview/folder-overview",
-    "key": "organisatiemappen",
+    "key": "deelcollecties",
     "language": "en",
-    "value": "Organisatiemappen",
+    "value": "Deelcollecties",
     "value_type": "TEXT"
   },
   {
@@ -37723,6 +37703,26 @@
     "id": "",
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "een-deelcollectie-die-bezoekers-toegang-geeft-kan-je-niet-verwijderen",
+    "language": "nl",
+    "value": "Een deelcollectie die bezoekers toegang geeft, kan je niet verwijderen",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "een-deelcollectie-die-bezoekers-toegang-geeft-kan-je-niet-verwijderen",
+    "language": "en",
+    "value": "Een deelcollectie die bezoekers toegang geeft, kan je niet verwijderen",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
     "location": "pages/account/mijn-mappen/folder-slug/index",
     "key": "map-beperkte-toegang-niet-verwijderen",
     "language": "nl",
@@ -37737,6 +37737,26 @@
     "key": "map-beperkte-toegang-niet-verwijderen",
     "language": "en",
     "value": "A map currently being used to grant limited access cannot be removed.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "deelcollectie-verwijderen",
+    "language": "nl",
+    "value": "Deelcollectie verwijderen",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "deelcollectie-verwijderen",
+    "language": "en",
+    "value": "Deelcollectie verwijderen",
     "value_type": "TEXT"
   },
   {
@@ -38023,6 +38043,26 @@
     "id": "",
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "geen-objecten-gevonden-voeg-objecten-toe-via-selecteer-meerdere-objecten-op-de-zoekresultatenpagina",
+    "language": "nl",
+    "value": "Geen objecten gevonden. Voeg objecten toe via ‘Selecteer meerdere objecten’ op de zoekresultatenpagina.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "geen-objecten-gevonden-voeg-objecten-toe-via-selecteer-meerdere-objecten-op-de-zoekresultatenpagina",
+    "language": "en",
+    "value": "Geen objecten gevonden. Voeg objecten toe via ‘Selecteer meerdere objecten’ op de zoekresultatenpagina.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
     "location": "modules/account/views/my-folders",
     "key": "er-zitten-nog-geen-objecten-in-deze-folder-br-voeg-er-toe-via-het-bookmark-icoon-op-de-zoek-of-detail-paginas",
     "language": "nl",
@@ -38044,9 +38084,169 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/account/components/folder-overview/folder-overview",
-    "key": "er-zijn-nog-geen-organisatiemappen-maak-een-nieuwe-organisatiemap-aan-via-de-knop-nieuwe-organisatiemap-aanmaken-in-het-menu-deze-map-is-meteen-zichtbaar-voor-alle-beheerders-van-je-organisatie",
+    "key": "bezoekers-hebben-toegang-tot-deze-deelcollectie-zolang-zij-toegang-hebben-kan-je-de-deelcollectie-niet-verwijderen",
     "language": "nl",
-    "value": "Er zijn nog geen organisatiemappen. Maak een nieuwe organisatiemap aan via de knop \"Nieuwe organisatiemap aanmaken\" in het menu. Deze map is meteen zichtbaar voor alle beheerders van je organisatie.",
+    "value": "Bezoekers hebben toegang tot deze deelcollectie. Zolang zij toegang hebben, kan je de deelcollectie niet verwijderen.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "bezoekers-hebben-toegang-tot-deze-deelcollectie-zolang-zij-toegang-hebben-kan-je-de-deelcollectie-niet-verwijderen",
+    "language": "en",
+    "value": "Bezoekers hebben toegang tot deze deelcollectie. Zolang zij toegang hebben, kan je de deelcollectie niet verwijderen.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "1-bezoeker-heeft-toegang-tot-deze-deelcollectie-tot-date-zolang-die-toegang-heeft-kan-je-de-deelcollectie-niet-verwijderen",
+    "language": "nl",
+    "value": "1 bezoeker heeft toegang tot deze deelcollectie tot {{date}}. Zolang die toegang heeft, kan je de deelcollectie niet verwijderen.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "1-bezoeker-heeft-toegang-tot-deze-deelcollectie-tot-date-zolang-die-toegang-heeft-kan-je-de-deelcollectie-niet-verwijderen",
+    "language": "en",
+    "value": "1 bezoeker heeft toegang tot deze deelcollectie tot {{date}}. Zolang die toegang heeft, kan je de deelcollectie niet verwijderen.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "count-bezoekers-hebben-toegang-tot-deze-deelcollectie-tot-date-zolang-zij-toegang-hebben-kan-je-de-deelcollectie-niet-verwijderen",
+    "language": "nl",
+    "value": "{{count}} bezoekers hebben toegang tot deze deelcollectie tot {{date}}. Zolang zij toegang hebben, kan je de deelcollectie niet verwijderen.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "count-bezoekers-hebben-toegang-tot-deze-deelcollectie-tot-date-zolang-zij-toegang-hebben-kan-je-de-deelcollectie-niet-verwijderen",
+    "language": "en",
+    "value": "{{count}} bezoekers hebben toegang tot deze deelcollectie tot {{date}}. Zolang zij toegang hebben, kan je de deelcollectie niet verwijderen.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "pages/account/mijn-mappen/folder-slug/index",
+    "key": "map-beperkte-toegang",
+    "language": "nl",
+    "value": "Deze map wordt gebruikt om bezoekers beperkte toegang te geven t.e.m.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "pages/account/mijn-mappen/folder-slug/index",
+    "key": "map-beperkte-toegang",
+    "language": "en",
+    "value": "This folder is used to give limited access to visitors.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "manuele-selectie",
+    "language": "nl",
+    "value": "Manuele selectie",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "manuele-selectie",
+    "language": "en",
+    "value": "Manuele selectie",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "zoekopdracht",
+    "language": "nl",
+    "value": "Zoekopdracht",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "zoekopdracht",
+    "language": "en",
+    "value": "Zoekopdracht",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "count-limit-objecten",
+    "language": "nl",
+    "value": "{{count}}/{{limit}} objecten",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "count-limit-objecten",
+    "language": "en",
+    "value": "{{count}}/{{limit}} objecten",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "opent-in-een-nieuw-tabblad",
+    "language": "nl",
+    "value": "(opent in een nieuw tabblad)",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "opent-in-een-nieuw-tabblad",
+    "language": "en",
+    "value": "(opent in een nieuw tabblad)",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "er-zijn-nog-geen-deelcollecties-maak-er-een-aan-om-bezoekers-toegang-te-geven-tot-een-deel-van-je-bezoekerstool",
+    "language": "nl",
+    "value": "Er zijn nog geen deelcollecties. Maak er een aan om bezoekers toegang te geven tot een deel van je bezoekerstool.",
     "value_type": "HTML"
   },
   {
@@ -38054,9 +38254,29 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/account/components/folder-overview/folder-overview",
-    "key": "er-zijn-nog-geen-organisatiemappen-maak-een-nieuwe-organisatiemap-aan-via-de-knop-nieuwe-organisatiemap-aanmaken-in-het-menu-deze-map-is-meteen-zichtbaar-voor-alle-beheerders-van-je-organisatie",
+    "key": "er-zijn-nog-geen-deelcollecties-maak-er-een-aan-om-bezoekers-toegang-te-geven-tot-een-deel-van-je-bezoekerstool",
     "language": "en",
-    "value": "Er zijn nog geen organisatiemappen. Maak een nieuwe organisatiemap aan via de knop \"Nieuwe organisatiemap aanmaken\" in het menu. Deze map is meteen zichtbaar voor alle beheerders van je organisatie.",
+    "value": "Er zijn nog geen deelcollecties. Maak er een aan om bezoekers toegang te geven tot een deel van je bezoekerstool.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "zoeken-in-deze-deelcollectie",
+    "language": "nl",
+    "value": "Zoeken in deze deelcollectie",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "zoeken-in-deze-deelcollectie",
+    "language": "en",
+    "value": "Zoeken in deze deelcollectie",
     "value_type": "HTML"
   },
   {
@@ -38083,26 +38303,6 @@
     "id": "",
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
-    "location": "pages/account/mijn-mappen/folder-slug/index",
-    "key": "map-beperkte-toegang",
-    "language": "nl",
-    "value": "Deze map wordt gebruikt om bezoekers beperkte toegang te geven t.e.m.",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "pages/account/mijn-mappen/folder-slug/index",
-    "key": "map-beperkte-toegang",
-    "language": "en",
-    "value": "This folder is used to give limited access to visitors.",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
     "location": "modules/account/views/my-folders",
     "key": "zoekveld-aria-label",
     "language": "nl",
@@ -38117,6 +38317,26 @@
     "key": "zoekveld-aria-label",
     "language": "en",
     "value": "Search this folder",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "zoek-in-deze-deelcollectie",
+    "language": "nl",
+    "value": "Zoek in deze deelcollectie",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "zoek-in-deze-deelcollectie",
+    "language": "en",
+    "value": "Zoek in deze deelcollectie",
     "value_type": "TEXT"
   },
   {
@@ -38143,6 +38363,46 @@
     "id": "",
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "verwijderen-mislukt",
+    "language": "nl",
+    "value": "Verwijderen mislukt",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "verwijderen-mislukt",
+    "language": "en",
+    "value": "Verwijderen mislukt",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "er-ging-iets-mis-bij-het-verwijderen-probeer-opnieuw",
+    "language": "nl",
+    "value": "Er ging iets mis bij het verwijderen. Probeer opnieuw.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "er-ging-iets-mis-bij-het-verwijderen-probeer-opnieuw",
+    "language": "en",
+    "value": "Er ging iets mis bij het verwijderen. Probeer opnieuw.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
     "location": "pages/account/mijn-mappen/folder-slug/index",
     "key": "mijn-mappen-meta-omschrijving",
     "language": "nl",
@@ -38163,6 +38423,26 @@
     "id": "",
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "nieuwe-deelcollectie",
+    "language": "nl",
+    "value": "Nieuwe deelcollectie",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "nieuwe-deelcollectie",
+    "language": "en",
+    "value": "Nieuwe deelcollectie",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
     "location": "pages/account/mijn-mappen/folder-slug/index",
     "key": "annuleren",
     "language": "nl",
@@ -38177,6 +38457,46 @@
     "key": "annuleren",
     "language": "en",
     "value": "Cancel",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "deelcollectie-verwijderen-vraag",
+    "language": "nl",
+    "value": "Deelcollectie verwijderen?",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "deelcollectie-verwijderen-vraag",
+    "language": "en",
+    "value": "Deelcollectie verwijderen?",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "je-verwijdert-enkel-de-deelcollectie-name-de-objecten-blijven-beschikbaar-op-hetarchief-be-en-blijven-in-andere-mappen-en-deelcollecties-staan",
+    "language": "nl",
+    "value": "Je verwijdert enkel de deelcollectie \"{{name}}\". De objecten blijven beschikbaar op hetarchief.be en blijven in andere mappen en deelcollecties staan.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/account/components/folder-overview/folder-overview",
+    "key": "je-verwijdert-enkel-de-deelcollectie-name-de-objecten-blijven-beschikbaar-op-hetarchief-be-en-blijven-in-andere-mappen-en-deelcollecties-staan",
+    "language": "en",
+    "value": "Je verwijdert enkel de deelcollectie \"{{name}}\". De objecten blijven beschikbaar op hetarchief.be en blijven in andere mappen en deelcollecties staan.",
     "value_type": "TEXT"
   },
   {
@@ -45183,6 +45503,746 @@
     "id": "",
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-filter-preview/subcollection-filter-preview",
+    "key": "aanbieder-organisation",
+    "language": "nl",
+    "value": "Aanbieder: {{organisation}}",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-filter-preview/subcollection-filter-preview",
+    "key": "aanbieder-organisation",
+    "language": "en",
+    "value": "Aanbieder: {{organisation}}",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-filter-preview/subcollection-filter-preview",
+    "key": "type-format",
+    "language": "nl",
+    "value": "Type: {{format}}",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-filter-preview/subcollection-filter-preview",
+    "key": "type-format",
+    "language": "en",
+    "value": "Type: {{format}}",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-filter-preview/subcollection-filter-preview",
+    "key": "filters-van-de-zoekopdracht",
+    "language": "nl",
+    "value": "Filters van de zoekopdracht",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-filter-preview/subcollection-filter-preview",
+    "key": "filters-van-de-zoekopdracht",
+    "language": "en",
+    "value": "Filters van de zoekopdracht",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-filter-preview/subcollection-filter-preview",
+    "key": "je-bezoekers-zien-enkel-de-objecten-die-aan-deze-zoekopdracht-voldoen-zij-zien-de-zoekopdracht-zelf-niet",
+    "language": "nl",
+    "value": "Je bezoekers zien enkel de objecten die aan deze zoekopdracht voldoen. Zij zien de zoekopdracht zelf niet.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-filter-preview/subcollection-filter-preview",
+    "key": "je-bezoekers-zien-enkel-de-objecten-die-aan-deze-zoekopdracht-voldoen-zij-zien-de-zoekopdracht-zelf-niet",
+    "language": "en",
+    "value": "Je bezoekers zien enkel de objecten die aan deze zoekopdracht voldoen. Zij zien de zoekopdracht zelf niet.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-filter-preview/subcollection-filter-preview",
+    "key": "filters-uit-de-zoekopdracht",
+    "language": "nl",
+    "value": "Filters uit de zoekopdracht",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-filter-preview/subcollection-filter-preview",
+    "key": "filters-uit-de-zoekopdracht",
+    "language": "en",
+    "value": "Filters uit de zoekopdracht",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-filter-preview/subcollection-filter-preview",
+    "key": "geen-filters-deze-deelcollectie-bevat-alle-objecten-van-je-bezoekerstool",
+    "language": "nl",
+    "value": "Geen filters: deze deelcollectie bevat alle objecten van je bezoekerstool.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-filter-preview/subcollection-filter-preview",
+    "key": "geen-filters-deze-deelcollectie-bevat-alle-objecten-van-je-bezoekerstool",
+    "language": "en",
+    "value": "Geen filters: deze deelcollectie bevat alle objecten van je bezoekerstool.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "geef-de-deelcollectie-een-naam",
+    "language": "nl",
+    "value": "Geef de deelcollectie een naam.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "geef-de-deelcollectie-een-naam",
+    "language": "en",
+    "value": "Geef de deelcollectie een naam.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "de-beschrijving-mag-maximaal-max-tekens-lang-zijn",
+    "language": "nl",
+    "value": "De beschrijving mag maximaal {{max}} tekens lang zijn.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "de-beschrijving-mag-maximaal-max-tekens-lang-zijn",
+    "language": "en",
+    "value": "De beschrijving mag maximaal {{max}} tekens lang zijn.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "kies-de-basis-van-de-selectie",
+    "language": "nl",
+    "value": "Kies de basis van de selectie.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "kies-de-basis-van-de-selectie",
+    "language": "en",
+    "value": "Kies de basis van de selectie.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "vul-de-url-van-een-zoekopdracht-in",
+    "language": "nl",
+    "value": "Vul de URL van een zoekopdracht in.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "vul-de-url-van-een-zoekopdracht-in",
+    "language": "en",
+    "value": "Vul de URL van een zoekopdracht in.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "deze-url-is-niet-correct-gebruik-een-zoekopdracht-van-hetarchief-be-binnen-de-bezoekerstool-van-organisation",
+    "language": "nl",
+    "value": "Deze URL is niet correct. Gebruik een zoekopdracht van hetarchief.be binnen de bezoekerstool van {{organisation}}.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "deze-url-is-niet-correct-gebruik-een-zoekopdracht-van-hetarchief-be-binnen-de-bezoekerstool-van-organisation",
+    "language": "en",
+    "value": "Deze URL is niet correct. Gebruik een zoekopdracht van hetarchief.be binnen de bezoekerstool van {{organisation}}.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "dit-object-wordt-meteen-aan-de-nieuwe-deelcollectie-toegevoegd-als-het-bij-de-bezoekerstool-van-organisation-hoort",
+    "language": "nl",
+    "value": "Dit object wordt meteen aan de nieuwe deelcollectie toegevoegd, als het bij de bezoekerstool van {{organisation}} hoort.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "dit-object-wordt-meteen-aan-de-nieuwe-deelcollectie-toegevoegd-als-het-bij-de-bezoekerstool-van-organisation-hoort",
+    "language": "en",
+    "value": "Dit object wordt meteen aan de nieuwe deelcollectie toegevoegd, als het bij de bezoekerstool van {{organisation}} hoort.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "het-geselecteerde-object-van-organisation-wordt-meteen-aan-de-nieuwe-deelcollectie-toegevoegd",
+    "language": "nl",
+    "value": "Het geselecteerde object van {{organisation}} wordt meteen aan de nieuwe deelcollectie toegevoegd.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "het-geselecteerde-object-van-organisation-wordt-meteen-aan-de-nieuwe-deelcollectie-toegevoegd",
+    "language": "en",
+    "value": "Het geselecteerde object van {{organisation}} wordt meteen aan de nieuwe deelcollectie toegevoegd.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "de-count-geselecteerde-objecten-van-organisation-worden-meteen-aan-de-nieuwe-deelcollectie-toegevoegd",
+    "language": "nl",
+    "value": "De {{count}} geselecteerde objecten van {{organisation}} worden meteen aan de nieuwe deelcollectie toegevoegd.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "de-count-geselecteerde-objecten-van-organisation-worden-meteen-aan-de-nieuwe-deelcollectie-toegevoegd",
+    "language": "en",
+    "value": "De {{count}} geselecteerde objecten van {{organisation}} worden meteen aan de nieuwe deelcollectie toegevoegd.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "deelcollectie-bewaard",
+    "language": "nl",
+    "value": "Deelcollectie bewaard",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "deelcollectie-bewaard",
+    "language": "en",
+    "value": "Deelcollectie bewaard",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "deelcollectie-aangemaakt",
+    "language": "nl",
+    "value": "Deelcollectie aangemaakt",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "deelcollectie-aangemaakt",
+    "language": "en",
+    "value": "Deelcollectie aangemaakt",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "deelcollectie-name-is-bewaard",
+    "language": "nl",
+    "value": "Deelcollectie \"{{name}}\" is bewaard",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "deelcollectie-name-is-bewaard",
+    "language": "en",
+    "value": "Deelcollectie \"{{name}}\" is bewaard",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "deelcollectie-name-is-aangemaakt",
+    "language": "nl",
+    "value": "Deelcollectie ‘{{name}}’ is aangemaakt.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "deelcollectie-name-is-aangemaakt",
+    "language": "en",
+    "value": "Deelcollectie ‘{{name}}’ is aangemaakt.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "er-ging-iets-mis",
+    "language": "nl",
+    "value": "Er ging iets mis",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "er-ging-iets-mis",
+    "language": "en",
+    "value": "Er ging iets mis",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "het-bewaren-van-de-deelcollectie-is-mislukt-probeer-opnieuw",
+    "language": "nl",
+    "value": "Het bewaren van de deelcollectie is mislukt. Probeer opnieuw.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "het-bewaren-van-de-deelcollectie-is-mislukt-probeer-opnieuw",
+    "language": "en",
+    "value": "Het bewaren van de deelcollectie is mislukt. Probeer opnieuw.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "bewaar",
+    "language": "nl",
+    "value": "Bewaar",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "bewaar",
+    "language": "en",
+    "value": "Bewaar",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "bewaar-mobiel",
+    "language": "nl",
+    "value": "Bewaar",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "bewaar-mobiel",
+    "language": "en",
+    "value": "Bewaar",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "annuleer",
+    "language": "nl",
+    "value": "Annuleer",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "annuleer",
+    "language": "en",
+    "value": "Annuleer",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "annuleer-mobiel",
+    "language": "nl",
+    "value": "Annuleer",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "annuleer-mobiel",
+    "language": "en",
+    "value": "Annuleer",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "bewerk-deelcollectie",
+    "language": "nl",
+    "value": "Bewerk deelcollectie",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "bewerk-deelcollectie",
+    "language": "en",
+    "value": "Bewerk deelcollectie",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "nieuwe-deelcollectie",
+    "language": "nl",
+    "value": "Nieuwe deelcollectie",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "nieuwe-deelcollectie",
+    "language": "en",
+    "value": "Nieuwe deelcollectie",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "naam",
+    "language": "nl",
+    "value": "Naam",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "naam",
+    "language": "en",
+    "value": "Naam",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "korte-beschrijving",
+    "language": "nl",
+    "value": "Korte beschrijving",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "korte-beschrijving",
+    "language": "en",
+    "value": "Korte beschrijving",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "optioneel",
+    "language": "nl",
+    "value": "(optioneel)",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "optioneel",
+    "language": "en",
+    "value": "(optioneel)",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "basis-van-selectie",
+    "language": "nl",
+    "value": "Basis van selectie",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "basis-van-selectie",
+    "language": "en",
+    "value": "Basis van selectie",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "manuele-selectie",
+    "language": "nl",
+    "value": "Manuele selectie",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "manuele-selectie",
+    "language": "en",
+    "value": "Manuele selectie",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "voeg-via-de-zoekresultatenpagina-zelf-tot-limit-objecten-toe-aan-deze-deelcollectie",
+    "language": "nl",
+    "value": "Voeg via de zoekresultatenpagina zelf tot {{limit}} objecten toe aan deze deelcollectie.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "voeg-via-de-zoekresultatenpagina-zelf-tot-limit-objecten-toe-aan-deze-deelcollectie",
+    "language": "en",
+    "value": "Voeg via de zoekresultatenpagina zelf tot {{limit}} objecten toe aan deze deelcollectie.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "zoekopdracht",
+    "language": "nl",
+    "value": "Zoekopdracht",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "zoekopdracht",
+    "language": "en",
+    "value": "Zoekopdracht",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "alle-objecten-in-je-bezoekerstool-die-aan-de-zoekopdracht-voldoen-maken-deel-uit-van-deze-deelcollectie",
+    "language": "nl",
+    "value": "Alle objecten in je bezoekerstool die aan de zoekopdracht voldoen, maken deel uit van deze deelcollectie.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "alle-objecten-in-je-bezoekerstool-die-aan-de-zoekopdracht-voldoen-maken-deel-uit-van-deze-deelcollectie",
+    "language": "en",
+    "value": "Alle objecten in je bezoekerstool die aan de zoekopdracht voldoen, maken deel uit van deze deelcollectie.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "de-basis-van-de-selectie-kan-na-het-aanmaken-niet-meer-gewijzigd-worden",
+    "language": "nl",
+    "value": "De basis van de selectie kan na het aanmaken niet meer gewijzigd worden.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "de-basis-van-de-selectie-kan-na-het-aanmaken-niet-meer-gewijzigd-worden",
+    "language": "en",
+    "value": "De basis van de selectie kan na het aanmaken niet meer gewijzigd worden.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "deelcollectie-url",
+    "language": "nl",
+    "value": "Deelcollectie URL",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "deelcollectie-url",
+    "language": "en",
+    "value": "Deelcollectie URL",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "ingevuld-met-je-huidige-zoekopdracht",
+    "language": "nl",
+    "value": "Ingevuld met je huidige zoekopdracht.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/cp/components/subcollection-form-blade/subcollection-form-blade",
+    "key": "ingevuld-met-je-huidige-zoekopdracht",
+    "language": "en",
+    "value": "Ingevuld met je huidige zoekopdracht.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
     "location": "modules/cp/components/site-settings-form/site-settings-form",
     "key": "naam-is-verplicht",
     "language": "nl",
@@ -50724,9 +51784,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/navigation/components/navigation/navigation",
-    "key": "organisatiemappen",
+    "key": "deelcollecties",
     "language": "nl",
-    "value": "Organisatiemappen",
+    "value": "Deelcollecties",
     "value_type": "TEXT"
   },
   {
@@ -50734,9 +51794,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/navigation/components/navigation/navigation",
-    "key": "organisatiemappen",
+    "key": "deelcollecties",
     "language": "en",
-    "value": "Organisatiemappen",
+    "value": "Deelcollecties",
     "value_type": "TEXT"
   },
   {
@@ -50844,66 +51904,6 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/search/components/multiselect-action-bar/multiselect-action-bar",
-    "key": "alle-count-max-resultaten-selecteren",
-    "language": "nl",
-    "value": "Alle {{count}} (max) resultaten selecteren",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/search/components/multiselect-action-bar/multiselect-action-bar",
-    "key": "alle-count-max-resultaten-selecteren",
-    "language": "en",
-    "value": "Alle {{count}} (max) resultaten selecteren",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/search/components/multiselect-action-bar/multiselect-action-bar",
-    "key": "alle-count-resultaten-selecteren",
-    "language": "nl",
-    "value": "Alle {{count}} resultaten selecteren",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/search/components/multiselect-action-bar/multiselect-action-bar",
-    "key": "alle-count-resultaten-selecteren",
-    "language": "en",
-    "value": "Alle {{count}} resultaten selecteren",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/search/components/multiselect-action-bar/multiselect-action-bar",
-    "key": "alles-selecteren",
-    "language": "nl",
-    "value": "Alles selecteren",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/search/components/multiselect-action-bar/multiselect-action-bar",
-    "key": "alles-selecteren",
-    "language": "en",
-    "value": "Alles selecteren",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/search/components/multiselect-action-bar/multiselect-action-bar",
     "key": "meerdere-objecten-selecteren",
     "language": "nl",
     "value": "Meerdere objecten selecteren",
@@ -50937,6 +51937,46 @@
     "key": "count-geselecteerd",
     "language": "en",
     "value": "{{count}} geselecteerd",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/search/components/multiselect-action-bar/multiselect-action-bar",
+    "key": "deselecteer-alles",
+    "language": "nl",
+    "value": "Deselecteer alles",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/search/components/multiselect-action-bar/multiselect-action-bar",
+    "key": "deselecteer-alles",
+    "language": "en",
+    "value": "Deselecteer alles",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/search/components/multiselect-action-bar/multiselect-action-bar",
+    "key": "selecteer-alles",
+    "language": "nl",
+    "value": "Selecteer alles",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/search/components/multiselect-action-bar/multiselect-action-bar",
+    "key": "selecteer-alles",
+    "language": "en",
+    "value": "Selecteer alles",
     "value_type": "TEXT"
   },
   {
@@ -50997,6 +52037,86 @@
     "key": "sluit-het-selecteren-van-meerdere-objecten",
     "language": "en",
     "value": "Sluit het selecteren van meerdere objecten",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/search/components/multiselect-cta/multiselect-cta",
+    "key": "selecteer-meerdere-objecten",
+    "language": "nl",
+    "value": "Selecteer meerdere objecten",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/search/components/multiselect-cta/multiselect-cta",
+    "key": "selecteer-meerdere-objecten",
+    "language": "en",
+    "value": "Selecteer meerdere objecten",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/search/components/multiselect-cta/multiselect-cta",
+    "key": "sla-zoekopdracht-op",
+    "language": "nl",
+    "value": "Sla zoekopdracht op",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/search/components/multiselect-cta/multiselect-cta",
+    "key": "sla-zoekopdracht-op",
+    "language": "en",
+    "value": "Sla zoekopdracht op",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/search/components/multiselect-error-banner/multiselect-error-banner",
+    "key": "niet-bewaard-je-selectie-is-behouden",
+    "language": "nl",
+    "value": "Niet bewaard. Je selectie is behouden.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/search/components/multiselect-error-banner/multiselect-error-banner",
+    "key": "niet-bewaard-je-selectie-is-behouden",
+    "language": "en",
+    "value": "Niet bewaard. Je selectie is behouden.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/search/components/multiselect-error-banner/multiselect-error-banner",
+    "key": "de-limiet-van-een-deelcollectie-limit-objecten-wordt-overschreden-kies-minder-objecten-of-een-andere-deelcollectie",
+    "language": "nl",
+    "value": "De limiet van een deelcollectie ({{limit}} objecten) wordt overschreden. Kies minder objecten of een andere deelcollectie.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/search/components/multiselect-error-banner/multiselect-error-banner",
+    "key": "de-limiet-van-een-deelcollectie-limit-objecten-wordt-overschreden-kies-minder-objecten-of-een-andere-deelcollectie",
+    "language": "en",
+    "value": "De limiet van een deelcollectie ({{limit}} objecten) wordt overschreden. Kies minder objecten of een andere deelcollectie.",
     "value_type": "TEXT"
   },
   {
@@ -51077,46 +52197,6 @@
     "key": "opnieuw-proberen",
     "language": "en",
     "value": "Opnieuw proberen",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/search/components/result-card-bookmark-slot/result-card-bookmark-slot",
-    "key": "selecteer-title",
-    "language": "nl",
-    "value": "Selecteer {{title}}",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/search/components/result-card-bookmark-slot/result-card-bookmark-slot",
-    "key": "selecteer-title",
-    "language": "en",
-    "value": "Selecteer {{title}}",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/search/components/result-card-bookmark-slot/result-card-bookmark-slot",
-    "key": "geselecteerd",
-    "language": "nl",
-    "value": "Geselecteerd",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/search/components/result-card-bookmark-slot/result-card-bookmark-slot",
-    "key": "geselecteerd",
-    "language": "en",
-    "value": "Geselecteerd",
     "value_type": "TEXT"
   },
   {
@@ -51177,6 +52257,26 @@
     "key": "bewaar-title-in-een-map",
     "language": "en",
     "value": "Bewaar {{title}} in een map",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/search/components/result-card-bookmark-slot/result-card-bookmark-slot",
+    "key": "selecteer-title",
+    "language": "nl",
+    "value": "Selecteer {{title}}",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/search/components/result-card-bookmark-slot/result-card-bookmark-slot",
+    "key": "selecteer-title",
+    "language": "en",
+    "value": "Selecteer {{title}}",
     "value_type": "TEXT"
   },
   {
@@ -51303,6 +52403,186 @@
     "id": "",
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "deelcollectie-name",
+    "language": "nl",
+    "value": "Deelcollectie: {{name}}",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "deelcollectie-name",
+    "language": "en",
+    "value": "Deelcollectie: {{name}}",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "zoekopdracht",
+    "language": "nl",
+    "value": "Zoekopdracht",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "zoekopdracht",
+    "language": "en",
+    "value": "Zoekopdracht",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "manuele-selectie-1-object",
+    "language": "nl",
+    "value": "Manuele selectie · 1 object",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "manuele-selectie-1-object",
+    "language": "en",
+    "value": "Manuele selectie · 1 object",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "manuele-selectie-count-objecten",
+    "language": "nl",
+    "value": "Manuele selectie · {{count}} objecten",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "manuele-selectie-count-objecten",
+    "language": "en",
+    "value": "Manuele selectie · {{count}} objecten",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "map-name",
+    "language": "nl",
+    "value": "Map: {{name}}",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "map-name",
+    "language": "en",
+    "value": "Map: {{name}}",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "persoonlijke-map-1-object",
+    "language": "nl",
+    "value": "Persoonlijke map · 1 object",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "persoonlijke-map-1-object",
+    "language": "en",
+    "value": "Persoonlijke map · 1 object",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "persoonlijke-map-count-objecten",
+    "language": "nl",
+    "value": "Persoonlijke map · {{count}} objecten",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "persoonlijke-map-count-objecten",
+    "language": "en",
+    "value": "Persoonlijke map · {{count}} objecten",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "deelcollectie-van-organisation-enkel-uitvinken-mogelijk",
+    "language": "nl",
+    "value": "Deelcollectie van {{organisation}} · enkel uitvinken mogelijk",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "deelcollectie-van-organisation-enkel-uitvinken-mogelijk",
+    "language": "en",
+    "value": "Deelcollectie van {{organisation}} · enkel uitvinken mogelijk",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "persoonlijke-map-enkel-uitvinken-mogelijk",
+    "language": "nl",
+    "value": "Persoonlijke map · enkel uitvinken mogelijk",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "persoonlijke-map-enkel-uitvinken-mogelijk",
+    "language": "en",
+    "value": "Persoonlijke map · enkel uitvinken mogelijk",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
     "location": "modules/cp/components/approve-request-blade/approve-request-blade",
     "key": "de-aanvraag-is-goedgekeurd",
     "language": "nl",
@@ -51343,20 +52623,40 @@
     "id": "",
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
-    "location": "modules/cp/components/approve-request-blade/approve-request-blade",
-    "key": "kies-een-map",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "kies-deelcollecties-of-mappen",
     "language": "nl",
-    "value": "Kies een map",
+    "value": "Kies deelcollecties of mappen",
     "value_type": "TEXT"
   },
   {
     "id": "",
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
-    "location": "modules/cp/components/approve-request-blade/approve-request-blade",
-    "key": "kies-een-map",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "kies-deelcollecties-of-mappen",
     "language": "en",
-    "value": "Choose a folder",
+    "value": "Kies deelcollecties of mappen",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "count-gekozen",
+    "language": "nl",
+    "value": "{{count}} gekozen",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "count-gekozen",
+    "language": "en",
+    "value": "{{count}} gekozen",
     "value_type": "TEXT"
   },
   {
@@ -51403,20 +52703,10 @@
     "id": "",
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
-    "location": "modules/cp/components/approve-request-blade/approve-request-blade",
-    "key": "mappen-dienen-op-voorhand-gemaakt-te-worden",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "de-bezoeker-ziet-alle-objecten-uit-je-keuze-samen-uit-persoonlijke-mappen-enkel-de-objecten-van-organisation",
     "language": "nl",
-    "value": "Mappen dienen op voorhand gemaakt te worden",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/cp/components/approve-request-blade/approve-request-blade",
-    "key": "mappen-dienen-op-voorhand-gemaakt-te-worden",
-    "language": "en",
-    "value": "Folders must be made beforehand",
+    "value": "De bezoeker ziet alle objecten uit je keuze samen. Uit persoonlijke mappen enkel de objecten van {{organisation}}.",
     "value_type": "TEXT"
   },
   {
@@ -51424,9 +52714,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/shared/components/approve-request-blade/approve-request-blade",
-    "key": "name-organisatiemap",
-    "language": "nl",
-    "value": "{{name}} (organisatiemap)",
+    "key": "de-bezoeker-ziet-alle-objecten-uit-je-keuze-samen-uit-persoonlijke-mappen-enkel-de-objecten-van-organisation",
+    "language": "en",
+    "value": "De bezoeker ziet alle objecten uit je keuze samen. Uit persoonlijke mappen enkel de objecten van {{organisation}}.",
     "value_type": "TEXT"
   },
   {
@@ -51434,9 +52724,39 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/shared/components/approve-request-blade/approve-request-blade",
-    "key": "name-organisatiemap",
+    "key": "als-meemoo-admin-kan-je-bestaande-koppelingen-enkel-behouden-of-uitvinken-nieuwe-deelcollecties-kiest-de-aanbieder-zelf",
+    "language": "nl",
+    "value": "Als meemoo admin kan je bestaande koppelingen enkel behouden of uitvinken. Nieuwe deelcollecties kiest de aanbieder zelf.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "als-meemoo-admin-kan-je-bestaande-koppelingen-enkel-behouden-of-uitvinken-nieuwe-deelcollecties-kiest-de-aanbieder-zelf",
     "language": "en",
-    "value": "{{name}} (organisatiemap)",
+    "value": "Als meemoo admin kan je bestaande koppelingen enkel behouden of uitvinken. Nieuwe deelcollecties kiest de aanbieder zelf.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "wordt-verwijderd-bij-opslaan",
+    "language": "nl",
+    "value": "wordt verwijderd bij opslaan",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "wordt-verwijderd-bij-opslaan",
+    "language": "en",
+    "value": "wordt verwijderd bij opslaan",
     "value_type": "TEXT"
   },
   {
@@ -51477,6 +52797,66 @@
     "key": "je-kan-geen-2-aanvragen-goedkeuren-die-overlappen-pas-de-andere-aanvraag-aan",
     "language": "en",
     "value": "You can't approve two requests that overlap. Change the request.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "de-aanvraag-kon-niet-goedgekeurd-worden",
+    "language": "nl",
+    "value": "De aanvraag kon niet goedgekeurd worden",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "de-aanvraag-kon-niet-goedgekeurd-worden",
+    "language": "en",
+    "value": "De aanvraag kon niet goedgekeurd worden",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "je-keuze-bevat-te-veel-objecten-kies-minder-deelcollecties-of-mappen",
+    "language": "nl",
+    "value": "Je keuze bevat te veel objecten. Kies minder deelcollecties of mappen.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "je-keuze-bevat-te-veel-objecten-kies-minder-deelcollecties-of-mappen",
+    "language": "en",
+    "value": "Je keuze bevat te veel objecten. Kies minder deelcollecties of mappen.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "probeer-het-later-opnieuw",
+    "language": "nl",
+    "value": "Probeer het later opnieuw.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "probeer-het-later-opnieuw",
+    "language": "en",
+    "value": "Probeer het later opnieuw.",
     "value_type": "HTML"
   },
   {
@@ -51684,9 +53064,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/shared/components/approve-request-blade/approve-request-blade",
-    "key": "selecteer-een-of-meerdere-mappen",
+    "key": "kies-minstens-een-deelcollectie-of-map",
     "language": "nl",
-    "value": "Selecteer één of meerdere mappen",
+    "value": "Kies minstens één deelcollectie of map.",
     "value_type": "HTML"
   },
   {
@@ -51694,9 +53074,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/shared/components/approve-request-blade/approve-request-blade",
-    "key": "selecteer-een-of-meerdere-mappen",
+    "key": "kies-minstens-een-deelcollectie-of-map",
     "language": "en",
-    "value": "Select one or more folders",
+    "value": "Kies minstens één deelcollectie of map.",
     "value_type": "HTML"
   },
   {
@@ -51718,6 +53098,46 @@
     "language": "en",
     "value": "Type",
     "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "gedeeltelijke-toegang-is-mogelijk-zodra-je-een-deelcollectie-of-persoonlijke-map-hebt-maak-een-deelcollectie-aan-in",
+    "language": "nl",
+    "value": "Gedeeltelijke toegang is mogelijk zodra je een deelcollectie of persoonlijke map hebt. Maak een deelcollectie aan in",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "gedeeltelijke-toegang-is-mogelijk-zodra-je-een-deelcollectie-of-persoonlijke-map-hebt-maak-een-deelcollectie-aan-in",
+    "language": "en",
+    "value": "Gedeeltelijke toegang is mogelijk zodra je een deelcollectie of persoonlijke map hebt. Maak een deelcollectie aan in",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "beheer-deelcollecties",
+    "language": "nl",
+    "value": "Beheer › Deelcollecties",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/shared/components/approve-request-blade/approve-request-blade",
+    "key": "beheer-deelcollecties",
+    "language": "en",
+    "value": "Beheer › Deelcollecties",
+    "value_type": "TEXT"
   },
   {
     "id": "",
@@ -51826,7 +53246,7 @@
     "location": "modules/shared/components/audio-or-video-player/audio-or-video-player",
     "key": "nederlands",
     "language": "nl",
-    "value": "Nederlands",
+    "value": "Aan",
     "value_type": "TEXT"
   },
   {
@@ -51836,7 +53256,7 @@
     "location": "modules/shared/components/audio-or-video-player/audio-or-video-player",
     "key": "nederlands",
     "language": "en",
-    "value": "Dutch",
+    "value": "On",
     "value_type": "TEXT"
   },
   {
@@ -56384,6 +57804,46 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "selectie-toegevoegd",
+    "language": "nl",
+    "value": "Selectie toegevoegd",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "selectie-toegevoegd",
+    "language": "en",
+    "value": "Selectie toegevoegd",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "de-selectie-is-toegevoegd-aan-name",
+    "language": "nl",
+    "value": "De selectie is toegevoegd aan ‘{{name}}’.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "de-selectie-is-toegevoegd-aan-name",
+    "language": "en",
+    "value": "De selectie is toegevoegd aan ‘{{name}}’.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
     "key": "opslaan",
     "language": "nl",
     "value": "Opslaan",
@@ -56504,6 +57964,26 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "count-van-de-total-objecten-zitten-al-in-deze-deelcollectie",
+    "language": "nl",
+    "value": "{{count}} van de {{total}} objecten zitten al in deze deelcollectie",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "count-van-de-total-objecten-zitten-al-in-deze-deelcollectie",
+    "language": "en",
+    "value": "{{count}} van de {{total}} objecten zitten al in deze deelcollectie",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
     "key": "count-van-de-total-objecten-zitten-al-in-deze-map",
     "language": "nl",
     "value": "{{count}} van de {{total}} objecten zitten al in deze map",
@@ -56524,6 +58004,26 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "alle-count-objecten-zitten-al-in-deze-deelcollectie",
+    "language": "nl",
+    "value": "Alle {{count}} objecten zitten al in deze deelcollectie",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "alle-count-objecten-zitten-al-in-deze-deelcollectie",
+    "language": "en",
+    "value": "Alle {{count}} objecten zitten al in deze deelcollectie",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
     "key": "deze-map-bevat-reeds-de-count-objecten",
     "language": "nl",
     "value": "Deze map bevat reeds de {{count}} objecten",
@@ -56537,6 +58037,46 @@
     "key": "deze-map-bevat-reeds-de-count-objecten",
     "language": "en",
     "value": "Deze map bevat reeds de {{count}} objecten",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "1-object-wordt-aan-deze-deelcollectie-toegevoegd",
+    "language": "nl",
+    "value": "1 object wordt aan deze deelcollectie toegevoegd",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "1-object-wordt-aan-deze-deelcollectie-toegevoegd",
+    "language": "en",
+    "value": "1 object wordt aan deze deelcollectie toegevoegd",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "count-objecten-worden-aan-deze-deelcollectie-toegevoegd",
+    "language": "nl",
+    "value": "{{count}} objecten worden aan deze deelcollectie toegevoegd",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "count-objecten-worden-aan-deze-deelcollectie-toegevoegd",
+    "language": "en",
+    "value": "{{count}} objecten worden aan deze deelcollectie toegevoegd",
     "value_type": "HTML"
   },
   {
@@ -56584,6 +58124,46 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "1-object-wordt-uit-deze-deelcollectie-verwijderd",
+    "language": "nl",
+    "value": "1 object wordt uit deze deelcollectie verwijderd",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "1-object-wordt-uit-deze-deelcollectie-verwijderd",
+    "language": "en",
+    "value": "1 object wordt uit deze deelcollectie verwijderd",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "count-objecten-worden-uit-deze-deelcollectie-verwijderd",
+    "language": "nl",
+    "value": "{{count}} objecten worden uit deze deelcollectie verwijderd",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "count-objecten-worden-uit-deze-deelcollectie-verwijderd",
+    "language": "en",
+    "value": "{{count}} objecten worden uit deze deelcollectie verwijderd",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
     "key": "1-object-wordt-uit-deze-map-verwijderd",
     "language": "nl",
     "value": "1 object wordt uit deze map verwijderd",
@@ -56624,9 +58204,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
-    "key": "voeg-folder-toe-aan-map",
+    "key": "deze-deelcollectie-wordt-gevuld-op-basis-van-een-zoekopdracht",
     "language": "nl",
-    "value": "voeg materiaal toe aan map '{{folder}}'",
+    "value": "Deze deelcollectie wordt gevuld op basis van een zoekopdracht",
     "value_type": "TEXT"
   },
   {
@@ -56634,9 +58214,49 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
-    "key": "voeg-folder-toe-aan-map",
+    "key": "deze-deelcollectie-wordt-gevuld-op-basis-van-een-zoekopdracht",
     "language": "en",
-    "value": "add material to folder  '{{folder}}'",
+    "value": "Deze deelcollectie wordt gevuld op basis van een zoekopdracht",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "de-limiet-van-de-deelcollectie-limit-objecten-wordt-overschreden",
+    "language": "nl",
+    "value": "De limiet van de deelcollectie ({{limit}} objecten) wordt overschreden",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "de-limiet-van-de-deelcollectie-limit-objecten-wordt-overschreden",
+    "language": "en",
+    "value": "De limiet van de deelcollectie ({{limit}} objecten) wordt overschreden",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "zoekopdracht",
+    "language": "nl",
+    "value": "Zoekopdracht",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "zoekopdracht",
+    "language": "en",
+    "value": "Zoekopdracht",
     "value_type": "TEXT"
   },
   {
@@ -56684,9 +58304,9 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
-    "key": "er-zijn-nog-geen-organisatiemappen",
+    "key": "voeg-folder-toe-aan-map",
     "language": "nl",
-    "value": "Er zijn nog geen organisatiemappen.",
+    "value": "voeg materiaal toe aan map '{{folder}}'",
     "value_type": "TEXT"
   },
   {
@@ -56694,9 +58314,89 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
-    "key": "er-zijn-nog-geen-organisatiemappen",
+    "key": "voeg-folder-toe-aan-map",
     "language": "en",
-    "value": "Er zijn nog geen organisatiemappen.",
+    "value": "add material to folder  '{{folder}}'",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "nieuwe-deelcollectie",
+    "language": "nl",
+    "value": "Nieuwe deelcollectie",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "nieuwe-deelcollectie",
+    "language": "en",
+    "value": "Nieuwe deelcollectie",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "1-geselecteerd-object-hoort-niet-bij-de-bezoekerstool-van-organisation-en-wordt-niet-aan-deelcollecties-toegevoegd",
+    "language": "nl",
+    "value": "1 geselecteerd object hoort niet bij de bezoekerstool van {{organisation}} en wordt niet aan deelcollecties toegevoegd.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "1-geselecteerd-object-hoort-niet-bij-de-bezoekerstool-van-organisation-en-wordt-niet-aan-deelcollecties-toegevoegd",
+    "language": "en",
+    "value": "1 geselecteerd object hoort niet bij de bezoekerstool van {{organisation}} en wordt niet aan deelcollecties toegevoegd.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "count-geselecteerde-objecten-horen-niet-bij-de-bezoekerstool-van-organisation-en-worden-niet-aan-deelcollecties-toegevoegd",
+    "language": "nl",
+    "value": "{{count}} geselecteerde objecten horen niet bij de bezoekerstool van {{organisation}} en worden niet aan deelcollecties toegevoegd.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "count-geselecteerde-objecten-horen-niet-bij-de-bezoekerstool-van-organisation-en-worden-niet-aan-deelcollecties-toegevoegd",
+    "language": "en",
+    "value": "{{count}} geselecteerde objecten horen niet bij de bezoekerstool van {{organisation}} en worden niet aan deelcollecties toegevoegd.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "er-zijn-nog-geen-deelcollecties",
+    "language": "nl",
+    "value": "Er zijn nog geen deelcollecties.",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "er-zijn-nog-geen-deelcollecties",
+    "language": "en",
+    "value": "Er zijn nog geen deelcollecties.",
     "value_type": "TEXT"
   },
   {
@@ -56744,26 +58444,6 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
-    "key": "organisatiemappen",
-    "language": "nl",
-    "value": "Organisatiemappen",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
-    "key": "organisatiemappen",
-    "language": "en",
-    "value": "Organisatiemappen",
-    "value_type": "TEXT"
-  },
-  {
-    "id": "",
-    "app": "HET_ARCHIEF",
-    "component": "FRONTEND",
-    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
     "key": "persoonlijke-mappen",
     "language": "nl",
     "value": "Persoonlijke mappen",
@@ -56777,6 +58457,26 @@
     "key": "persoonlijke-mappen",
     "language": "en",
     "value": "Persoonlijke mappen",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "deelcollecties",
+    "language": "nl",
+    "value": "Deelcollecties",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/visitor-space/components/add-to-folder-blade/add-to-folder-blade",
+    "key": "deelcollecties",
+    "language": "en",
+    "value": "Deelcollecties",
     "value_type": "TEXT"
   },
   {
