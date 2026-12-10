@@ -30746,7 +30746,7 @@
     "location": "pages/account/mijn-profiel/index",
     "key": "gebruikersrechten-beoordelaar-titel",
     "language": "nl",
-    "value": "Gebruikersrechten beoordelaar titel",
+    "value": "Beoordelaar",
     "value_type": "TEXT"
   },
   {
@@ -30756,7 +30756,7 @@
     "location": "pages/account/mijn-profiel/index",
     "key": "gebruikersrechten-beoordelaar-titel",
     "language": "en",
-    "value": "Gebruikersrechten beoordelaar titel",
+    "value": "Evaluator",
     "value_type": "TEXT"
   },
   {
@@ -30766,7 +30766,7 @@
     "location": "pages/account/mijn-profiel/index",
     "key": "gebruikersrechten-beoordelaar-omschrijving",
     "language": "nl",
-    "value": "Gebruikersrechten beoordelaar omschrijving",
+    "value": "Als beoordelaar kan je uitgebreide materiaalaanvragen voor hergebruik van sleutelgebruikers goedkeuren (al dan niet met bijkomende voorwaarden) of afkeuren binnen het platform. Je kan ook een conversatie voeren met de aanvrager via het platform.&nbsp;",
     "value_type": "HTML"
   },
   {
@@ -30776,7 +30776,7 @@
     "location": "pages/account/mijn-profiel/index",
     "key": "gebruikersrechten-beoordelaar-omschrijving",
     "language": "en",
-    "value": "Gebruikersrechten beoordelaar omschrijving",
+    "value": "As an evaluator, you can approve (with or without additional conditions) or reject comprehensive requests for the reuse of materials submitted by key users, all within the platform. You can also engage in a conversation with the requester via the platform.",
     "value_type": "HTML"
   },
   {
@@ -49483,6 +49483,26 @@
     "id": "",
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
+    "location": "modules/ie-objects/components/object-detail-page-overview-tab/object-detail-page-overview-tab",
+    "key": "meer-info-over-de-rechten-van-audio-video-link",
+    "language": "nl",
+    "value": "https://hetarchief.be/vragen?item=%2Fhoe-zit-het-met-de-rechten-op-het-materiaal&label=Rechten+en+gebruik",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "modules/ie-objects/components/object-detail-page-overview-tab/object-detail-page-overview-tab",
+    "key": "meer-info-over-de-rechten-van-audio-video-link",
+    "language": "en",
+    "value": "https://hetarchief.be/vragen?item=%2Fhoe-zit-het-met-de-rechten-op-het-materiaal&label=Rechten+en+gebruik",
+    "value_type": "TEXT"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
     "location": "modules/ie-objects/ie-objects",
     "key": "rechthebbende",
     "language": "nl",
@@ -60606,7 +60626,7 @@
     "location": "modules/visitor-space/components/report-blade/report-blade",
     "key": "ik-wil-een-juridische-opmerking-geven-ivm-auteursrecht-of-gdpr-privacy",
     "language": "nl",
-    "value": "Ik wil een juridische opmerking geven in verband met auteursrecht of GDPR/privacy",
+    "value": "Ik wil een juridische opmerking geven in verband met auteursrecht of GDPR/privacy.",
     "value_type": "TEXT"
   },
   {
@@ -60616,7 +60636,7 @@
     "location": "modules/visitor-space/components/report-blade/report-blade",
     "key": "ik-wil-een-juridische-opmerking-geven-ivm-auteursrecht-of-gdpr-privacy",
     "language": "en",
-    "value": "I want to make a legal comment regarding copyright or GDP/privacy",
+    "value": "I want to make a legal comment regarding copyright or GDPR/privacy.",
     "value_type": "TEXT"
   },
   {
@@ -60706,7 +60726,7 @@
     "location": "modules/visitor-space/components/report-blade/report-blade",
     "key": "ik-ben-rechthebbende-en-wil-een-opt-out-op-de-out-of-commerce-regeling-aanvragen-voor-dit-materiaal-of-een-verwijdering",
     "language": "nl",
-    "value": "Ik ben rechthebbende en wil een opt-out op de Out-of-Commerce regeling aanvragen voor dit materiaal, of een verwijdering.",
+    "value": "Ik ben rechthebbende en maak gebruik van mijn recht om dit werk uit te sluiten (opt-out) van de regeling voor werken die niet meer in de handel zijn (out-of-commerce).",
     "value_type": "TEXT"
   },
   {
@@ -60716,7 +60736,7 @@
     "location": "modules/visitor-space/components/report-blade/report-blade",
     "key": "ik-ben-rechthebbende-en-wil-een-opt-out-op-de-out-of-commerce-regeling-aanvragen-voor-dit-materiaal-of-een-verwijdering",
     "language": "en",
-    "value": "I'm a rights holder and wish to request an opt out of the out of commerce arrangement or a deletion",
+    "value": "I am the rights holder and am exercising my right to exclude this work (opt-out) from the out-of-commerce works mechanism.",
     "value_type": "TEXT"
   },
   {
@@ -60726,7 +60746,7 @@
     "location": "modules/visitor-space/components/report-blade/report-blade",
     "key": "ik-ben-rechthebbende-en-wil-een-klacht-indienen-wegens-mogelijke-inbreuk-op-intellectuele-rechten",
     "language": "nl",
-    "value": "Ik ben rechthebbende en wil een klacht indienen wegens mogelijke inbreuk op intellectuele rechten.",
+    "value": "Ik ben rechthebbende en meld een mogelijke inbreuk op mijn auteursrecht of naburige rechten.",
     "value_type": "TEXT"
   },
   {
@@ -60736,7 +60756,7 @@
     "location": "modules/visitor-space/components/report-blade/report-blade",
     "key": "ik-ben-rechthebbende-en-wil-een-klacht-indienen-wegens-mogelijke-inbreuk-op-intellectuele-rechten",
     "language": "en",
-    "value": "I'm a rights holder and I wish to file a complaint regarding a possible violation of intellectual property.",
+    "value": "I am the rights holder and I am reporting a possible infringement of my copyright or related rights.",
     "value_type": "TEXT"
   },
   {
@@ -60746,7 +60766,7 @@
     "location": "modules/visitor-space/components/report-blade/report-blade",
     "key": "ik-wil-mijn-rechten-uitoefenen-volgens-de-gdpr-of-privacy-wetgeving-met-betrekking-tot-dit-materiaal-vb-portretrecht",
     "language": "nl",
-    "value": "Ik wil mijn rechten uitoefenen volgens de GDPR- of privacywetgeving met betrekking tot dit materiaal (bijvoorbeeld: portretrecht)",
+    "value": "Ik wil mijn rechten onder de wetgeving over bescherming van persoonsgegevens (AVG/GDPR) uitoefenen, of ik maak bezwaar op basis van mijn recht op afbeelding (portretrecht).",
     "value_type": "TEXT"
   },
   {
@@ -60756,7 +60776,7 @@
     "location": "modules/visitor-space/components/report-blade/report-blade",
     "key": "ik-wil-mijn-rechten-uitoefenen-volgens-de-gdpr-of-privacy-wetgeving-met-betrekking-tot-dit-materiaal-vb-portretrecht",
     "language": "en",
-    "value": "I want to make use of my GDPR- or privacy rights with regard to this material (for example: portrait right)",
+    "value": "I wish to exercise my rights under data protection legislation (GDPR), or I object based on my portrait rights (right to one's own image).",
     "value_type": "TEXT"
   },
   {
