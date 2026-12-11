@@ -28504,6 +28504,26 @@
     "app": "HET_ARCHIEF",
     "component": "FRONTEND",
     "location": "pages/gebruiksvoorwaarden/index",
+    "key": "door-op-aanvaarden-te-klikken-verklaar-je-akkoord-te-gaan-met-de-gebruiksvoorwaarden",
+    "language": "nl",
+    "value": "Door op 'Aanvaarden' te klikken, verklaar je akkoord te gaan met de gebruiksvoorwaarden.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "pages/gebruiksvoorwaarden/index",
+    "key": "door-op-aanvaarden-te-klikken-verklaar-je-akkoord-te-gaan-met-de-gebruiksvoorwaarden",
+    "language": "en",
+    "value": "Door op 'Aanvaarden' te klikken, verklaar je akkoord te gaan met de gebruiksvoorwaarden.",
+    "value_type": "HTML"
+  },
+  {
+    "id": "",
+    "app": "HET_ARCHIEF",
+    "component": "FRONTEND",
+    "location": "pages/gebruiksvoorwaarden/index",
     "key": "annuleer",
     "language": "nl",
     "value": "Annuleer",
