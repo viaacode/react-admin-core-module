@@ -82,7 +82,7 @@
     "@meemoo/react-components": "6.0.43",
     "@studiohyperdrive/pagination": "1.0.0",
     "@tanstack/react-query": "5.99.0",
-    "@viaa/avo2-components": "7.0.24",
+    "@viaa/avo2-components": "7.0.25",
     "@viaa/avo2-types": "5.0.35",
     "autosize": "6.0.1",
     "blend-promise-utils": "1.29.2",
