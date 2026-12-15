@@ -11,14 +11,25 @@
  *   npm run publish:registry -- --dry-run      build and run npm publish --dry-run (bump the version first)
  *   npm run publish:registry -- --skip-build   publish the existing dist folder
  *
- * Needs credentials for the registry in your ~/.npmrc, eg:
- *   //do-prd-mvn-01.do.viaa.be:8081/repository/npm-viaa/:_auth=<base64 of username:password>
+ * Credentials for the registry (needs VPN access), first match wins:
+ * 1. 1Password: a login item with a "username" and "password" field, read with the 1Password CLI (op).
+ *    Default item: "op://meemoo/meemoo npm package registry" in the studiohyperdrive.1password.com account,
+ *    override with the NEXUS_OP_ITEM and NEXUS_OP_ACCOUNT env variables, eg:
+ *      NEXUS_OP_ITEM="op://Employee/nexus" NEXUS_OP_ACCOUNT=my.1password.com npm run publish:registry
+ *    Needs the CLI integration enabled in the 1Password desktop app (Settings > Developer).
+ *    The credentials are only written to a temporary npmrc (mode 600) that is deleted when the script exits.
+ * 2. Your ~/.npmrc, eg:
+ *      //do-prd-mvn-01.do.viaa.be:8081/repository/npm-viaa/:_auth=<base64 of username:password>
  */
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 
 const REGISTRY = 'http://do-prd-mvn-01.do.viaa.be:8081/repository/npm-viaa/';
+const REGISTRY_AUTH_KEY = `//${REGISTRY.replace(/^https?:\/\//, '')}:_auth`;
+const NEXUS_OP_ITEM = process.env.NEXUS_OP_ITEM || 'op://meemoo/meemoo npm package registry';
+const NEXUS_OP_ACCOUNT = process.env.NEXUS_OP_ACCOUNT || 'studiohyperdrive.1password.com';
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
@@ -38,10 +49,10 @@ const capture = (cmd, cmdArgs) =>
 const pkg = JSON.parse(readFileSync(resolve(process.cwd(), 'package.json'), 'utf8'));
 const { name, version } = pkg;
 
-// Warn about uncommitted changes, the published package should match a commit/tag
+// Warn about uncommitted changes (only a warning, the version comes from package.json)
 try {
 	const dirty = execFileSync('git', ['status', '--porcelain', '--', '.'], {
-			encoding: 'utf8',
+		encoding: 'utf8',
 		stdio: ['ignore', 'pipe', 'ignore'],
 	}).trimEnd();
 	if (dirty) {
@@ -51,20 +62,50 @@ try {
 	// not a git checkout, ignore
 }
 
-// Check that we're logged in on the registry
-if (!dryRun) {
+// Fetch the registry credentials from 1Password and hand them to every npm call below through a temporary
+// userconfig (your ~/.npmrc + the auth line), so the password never ends up in ~/.npmrc or in the process list
+const useOnePasswordCredentials = () => {
+	let username;
+	let password;
 	try {
-		const user = capture('npm', ['whoami', '--registry', REGISTRY]);
-		console.log(`Logged in on ${REGISTRY} as ${user}`);
-	} catch {
-		console.error(
-			`\n❌ Not authenticated on ${REGISTRY}\n` +
-				'Add your nexus credentials to ~/.npmrc (needs VPN access to the registry):\n' +
-				`  //${REGISTRY.replace(/^https?:\/\//, '')}:_auth=<base64 of username:password>\n` +
-				'  (generate with: echo -n "username:password" | base64)\n'
-		);
-		process.exit(1);
+		username = capture('op', ['read', '--account', NEXUS_OP_ACCOUNT, `${NEXUS_OP_ITEM}/username`]);
+		password = capture('op', ['read', '--account', NEXUS_OP_ACCOUNT, `${NEXUS_OP_ITEM}/password`]);
+	} catch (err) {
+		const reason =
+			err.code === 'ENOENT'
+				? '1Password CLI (op) is not installed'
+				: String(err.stderr || err.message).trim().split('\n')[0];
+		console.warn(`⚠️  Could not read ${NEXUS_OP_ITEM} from 1Password: ${reason}\n   Falling back to ~/.npmrc`);
+		return;
 	}
+	const auth = Buffer.from(`${username}:${password}`).toString('base64');
+	const homeNpmrc = join(homedir(), '.npmrc');
+	const existing = existsSync(homeNpmrc) ? readFileSync(homeNpmrc, 'utf8') : '';
+	const dir = mkdtempSync(join(tmpdir(), 'meemoo-publish-'));
+	const userconfig = join(dir, '.npmrc');
+	writeFileSync(userconfig, `${existing}\n${REGISTRY_AUTH_KEY}=${auth}\n`, { mode: 0o600 });
+	process.on('exit', () => rmSync(dir, { recursive: true, force: true }));
+	process.on('SIGINT', () => process.exit(130));
+	process.on('SIGTERM', () => process.exit(143));
+	// npm run sets npm_config_userconfig for its children, override it so the npm calls below use the temp file
+	process.env.npm_config_userconfig = userconfig;
+	console.log(`Using registry credentials of ${username} from 1Password (${NEXUS_OP_ITEM})`);
+};
+useOnePasswordCredentials();
+
+// Check that we're logged in on the registry
+try {
+	const user = capture('npm', ['whoami', '--registry', REGISTRY]);
+	console.log(`Logged in on ${REGISTRY} as ${user}`);
+} catch {
+	console.error(
+		`\n❌ Not authenticated on ${REGISTRY}\n` +
+			'Are you on the VPN? Store your nexus login in 1Password (see NEXUS_OP_ITEM in scripts/publish.mjs)\n' +
+			'or add it to ~/.npmrc:\n' +
+			`  ${REGISTRY_AUTH_KEY}=<base64 of username:password>\n` +
+			'  (generate with: echo -n "username:password" | base64)\n'
+	);
+	process.exit(1);
 }
 
 // Refuse to publish a version that already exists, nexus rejects it anyway
