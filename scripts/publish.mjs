@@ -64,7 +64,7 @@ try {
 
 // Fetch the registry credentials from 1Password and hand them to every npm call below through a temporary
 // userconfig (your ~/.npmrc + the auth line), so the password never ends up in ~/.npmrc or in the process list
-const useOnePasswordCredentials = () => {
+const loadOnePasswordCredentials = () => {
 	let username;
 	let password;
 	try {
@@ -91,7 +91,7 @@ const useOnePasswordCredentials = () => {
 	process.env.npm_config_userconfig = userconfig;
 	console.log(`Using registry credentials of ${username} from 1Password (${NEXUS_OP_ITEM})`);
 };
-useOnePasswordCredentials();
+loadOnePasswordCredentials();
 
 // Check that we're logged in on the registry
 try {
