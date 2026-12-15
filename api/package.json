@@ -32,7 +32,8 @@
     "generate-avo-database-types": "node ./scripts/load-envs.mjs 'avo QAS admin-core env variables 2026' --overrides .env/.env  graphql-codegen -- --config codegen-avo.ts",
     "generate-database-types": "npm run generate-hetarchief-database-types && npm run generate-avo-database-types",
     "find-circular-dependencies": "npx madge --circular --extensions ts ./",
-    "bump": "bump-package-versions --part=patch --strategy=highest ../package.json ../ui/package.json ./package.json"
+    "bump": "bump-package-versions --part=patch --strategy=highest ../package.json ../ui/package.json ./package.json",
+    "publish:registry": "node ../scripts/publish.mjs"
   },
   "dependencies": {
     "@aws-crypto/sha256-js": "^5.2.0",
