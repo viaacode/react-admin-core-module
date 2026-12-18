@@ -6,14 +6,11 @@ import {
 	InternalServerErrorException,
 	Ip,
 	NotFoundException,
-	ParseIntPipe,
 	Query,
 	Req,
 	UseGuards,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-
-// import { LoggedInGuard } from '../shared/guards/logged-in.guard';
 
 import { LoggedInGuard } from '../shared/guards/logged-in.guard';
 import { GetPlayableUrlDto } from './dto/GetPlayableUrlDto.dto';
@@ -178,43 +175,6 @@ export class PlayerTicketController {
 				additionalInfo: {
 					browsePath,
 					options,
-				},
-			});
-		}
-	}
-
-	/**
-	 * Generates a ticket for a file path
-	 * @param urlOrPath eg: image/3/public%252FOR-1c1tf48%252F13%252F13cdb1aa21704313a6ded7da5fabf53f0a9571a68c6540e18725440376c089c2813e3eec887041e1ab908a4c20a46d15.jp2
-	 * @param referer
-	 * @param ip
-	 * @param startTime
-	 * @param endTime
-	 */
-	@Get('token')
-	public async getTicketServiceTokenForFilePath(
-		@Query('filePath') urlOrPath: string,
-		@Query('referer') referer: string,
-		@Ip() ip: string,
-		@Query('startTime', ParseIntPipe) startTime: number,
-		@Query('endTime', ParseIntPipe) endTime: number
-	): Promise<string> {
-		try {
-			return await this.playerTicketService.getPlayerToken(urlOrPath, {
-				referer,
-				ip,
-				isPublicDomain: false,
-				startTime,
-				endTime,
-			});
-		} catch (err) {
-			throw new InternalServerErrorException({
-				message: 'Failed to get ticket for file path',
-				innerException: err,
-				additionalInfo: {
-					filePath: urlOrPath,
-					referer,
-					ip,
 				},
 			});
 		}

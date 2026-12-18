@@ -1,4 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
+import { GUARDS_METADATA, PATH_METADATA } from '@nestjs/common/constants';
 import { vi } from 'vitest';
 
 import { PlayerTicketController } from './player-ticket.controller';
@@ -44,6 +45,25 @@ describe('PlayerTicketController', () => {
 
 	it('should be defined', () => {
 		expect(playerTicketController).toBeDefined();
+	});
+
+	// Media tokens may never be handed out without a guard: an unguarded GET /player-ticket/token route
+	// used to return a token for any file path to anyone
+	it('should guard every route', () => {
+		const prototype = PlayerTicketController.prototype;
+		const routeHandlerNames = Object.getOwnPropertyNames(prototype).filter(
+			(name) =>
+				name !== 'constructor' &&
+				Reflect.getMetadata(PATH_METADATA, prototype[name as keyof PlayerTicketController]) !==
+					undefined
+		);
+
+		expect(routeHandlerNames).toEqual(['getPlayableUrl']);
+		for (const name of routeHandlerNames) {
+			expect(
+				Reflect.getMetadata(GUARDS_METADATA, prototype[name as keyof PlayerTicketController])
+			).toHaveLength(1);
+		}
 	});
 
 	describe('getPlayableUrl', () => {
