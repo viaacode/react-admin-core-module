@@ -1,20 +1,37 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsArray, IsBoolean, IsUUID, ValidateNested } from 'class-validator';
+import { IsArray, IsBoolean, isUUID, ValidateBy, ValidateNested } from 'class-validator';
+
+/**
+ * Permissions and user groups are identified by a uuid in the hetarchief database, and by an integer in the avo database
+ * https://meemoo.atlassian.net/browse/AVO-4174
+ */
+function IsUuidOrIntegerId(): PropertyDecorator {
+	return ValidateBy({
+		name: 'isUuidOrIntegerId',
+		validator: {
+			validate: (value: unknown): boolean =>
+				isUUID(value) ||
+				(['string', 'number'].includes(typeof value) && /^\d+$/.test(String(value))),
+			defaultMessage: (args) => `${args?.property} must be a UUID or an integer id`,
+		},
+	});
+}
 
 export class UpdatePermission {
-	@IsUUID()
+	@IsUuidOrIntegerId()
 	@ApiProperty({
-		type: String,
-		description: 'The permissionId (uuid) to add/remove from the user group',
+		oneOf: [{ type: 'string', format: 'uuid' }, { type: 'integer' }],
+		description:
+			'The permissionId (uuid for hetarchief, integer for avo) to add/remove from the user group',
 		example: 'b53def44-7b00-402c-9014-e2fd3e3db06c',
 	})
-	permissionId: string;
+	permissionId: string | number;
 
-	@IsUUID()
+	@IsUuidOrIntegerId()
 	@ApiProperty({
 		type: String,
-		description: 'The permission group (uuid) to update',
+		description: 'The permission group (uuid for hetarchief, integer for avo) to update',
 		example: 'c56d95aa-e918-47ca-b102-486c9449fc4a',
 	})
 	userGroupId: string;
