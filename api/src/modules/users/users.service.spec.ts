@@ -1,6 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { AvoCoreDatabaseType, AvoSearchOrderDirection } from '@viaa/avo2-types';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { getSearchProfileNamesWhere } from './users.service';
+import type { DataService } from '../data';
+import { getSearchProfileNamesWhere, UsersService } from './users.service';
 
 describe('getSearchProfileNamesWhere', () => {
 	it('should return an empty _and when no name is given', () => {
@@ -33,5 +35,60 @@ describe('getSearchProfileNamesWhere', () => {
 		expect(getSearchProfileNamesWhere('a_b%c\\d')._and[0]._or[0]).toEqual({
 			first_name: { _ilike: '%a\\_b\\%c\\\\d%' },
 		});
+	});
+});
+
+describe('getProfiles', () => {
+	const mockDataService = { execute: vi.fn() };
+	const usersService = new UsersService(mockDataService as unknown as DataService);
+
+	const getProfiles = (includeCount?: boolean) =>
+		usersService.getProfiles(
+			500,
+			500,
+			'profileId',
+			AvoSearchOrderDirection.ASC,
+			'string',
+			{},
+			includeCount
+		);
+
+	beforeEach(() => {
+		mockDataService.execute.mockReset();
+	});
+
+	afterEach(() => {
+		vi.unstubAllEnvs();
+	});
+
+	it('should count the users by default', async () => {
+		vi.stubEnv('DATABASE_APPLICATION_TYPE', AvoCoreDatabaseType.avo);
+		mockDataService.execute.mockResolvedValue({
+			users_summary_view: [],
+			users_summary_view_aggregate: { aggregate: { count: 1234 } },
+		});
+
+		expect(await getProfiles()).toEqual([[], 1234]);
+		expect(mockDataService.execute.mock.calls[0][1].includeCount).toBe(true);
+	});
+
+	it('should skip the count when it is not needed', async () => {
+		vi.stubEnv('DATABASE_APPLICATION_TYPE', AvoCoreDatabaseType.avo);
+		mockDataService.execute.mockResolvedValue({ users_summary_view: [] });
+
+		expect(await getProfiles(false)).toEqual([[], 0]);
+		expect(mockDataService.execute.mock.calls[0][1].includeCount).toBe(false);
+	});
+
+	it.each([
+		[AvoCoreDatabaseType.avo, { profile_id: 'asc_nulls_last' }],
+		[AvoCoreDatabaseType.hetArchief, { id: 'asc_nulls_last' }],
+	])('should be able to sort on the profile id for %s', async (databaseType, expectedOrder) => {
+		vi.stubEnv('DATABASE_APPLICATION_TYPE', databaseType);
+		mockDataService.execute.mockResolvedValue({});
+
+		await getProfiles(false);
+
+		expect(mockDataService.execute.mock.calls[0][1].orderBy).toEqual([expectedOrder]);
 	});
 });

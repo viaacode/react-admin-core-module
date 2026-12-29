@@ -119,4 +119,7 @@ const tableColumnToDatabaseOrderObjectHetArchief: Partial<{
 	isEvaluator: (order: AvoSearchOrderDirection) => ({
 		is_evaluator: order as unknown as Order_By,
 	}),
+	profileId: (order: AvoSearchOrderDirection) => ({
+		id: order,
+	}),
 };

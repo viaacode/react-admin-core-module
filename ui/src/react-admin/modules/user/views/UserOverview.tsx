@@ -433,7 +433,8 @@ export const UserOverview: FC<UserOverviewProps> = ({ customFormatDate }) => {
 					)}
 					isOpen={exportType !== null}
 					onClose={() => setExportType(null)}
-					itemsPerRequest={2000}
+					itemsPerRequest={500}
+					parallelRequests={3}
 					fetchingItemsLabel={tText(
 						'modules/user/views/user-overview___bezig-met-ophalen-van-gebruikers'
 					)}
@@ -467,10 +468,14 @@ export const UserOverview: FC<UserOverviewProps> = ({ customFormatDate }) => {
 						const response = await UserService.getProfiles(
 							offset,
 							limit,
-							(tableState?.sort_column || 'last_access_at') as UserOverviewTableCol,
-							tableState?.sort_order || AvoSearchOrderDirection.DESC,
-							getColumnType(),
-							where
+							// Sort on a value that never changes: when sorting on eg last access, users that log in during
+							// the export move to another page and would be skipped or exported twice
+							'profileId',
+							AvoSearchOrderDirection.ASC,
+							'string',
+							where,
+							// The total was already fetched by fetchTotalItems
+							false
 						);
 						return response[0];
 					}}

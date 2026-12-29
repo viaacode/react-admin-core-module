@@ -79,7 +79,8 @@ export class UsersController {
 			body.sortColumn,
 			body.sortOrder,
 			body.tableColumnDataType,
-			JSON.parse(body.where)
+			JSON.parse(body.where),
+			body.includeCount ?? true
 		);
 	}
 

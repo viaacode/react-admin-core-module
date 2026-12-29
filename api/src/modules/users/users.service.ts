@@ -67,6 +67,10 @@ export class UsersService {
 		}
 	}
 
+	/**
+	 * Get a page of users
+	 * @param includeCount pass false to skip counting all matching users, which is slow. The returned count is 0 then
+	 */
 	async getProfiles(
 		offset: number,
 		limit: number,
@@ -74,7 +78,8 @@ export class UsersService {
 		sortOrder: AvoSearchOrderDirection,
 		tableColumnDataType: string,
 		// biome-ignore lint/suspicious/noExplicitAny: todo
-		where: any = {}
+		where: any = {},
+		includeCount = true
 	): Promise<[AvoUserCommonUser[], number]> {
 		// biome-ignore lint/suspicious/noExplicitAny: todo
 		let variables: any;
@@ -98,6 +103,7 @@ export class UsersService {
 					tableColumnDataType,
 					GET_TABLE_COLUMN_TO_DATABASE_ORDER_OBJECT()
 				),
+				includeCount,
 			};
 
 			const response = await this.dataService.execute<UserQueryTypes['GetUsersQuery']>(

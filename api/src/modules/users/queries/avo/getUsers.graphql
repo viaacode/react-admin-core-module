@@ -3,6 +3,7 @@ query getUsers(
 	$limit: Int!
 	$orderBy: [users_summary_view_order_by!]!
 	$where: users_summary_view_bool_exp!
+	$includeCount: Boolean!
 ) {
 	users_summary_view(offset: $offset, limit: $limit, order_by: $orderBy, where: $where) {
 		user_id
@@ -60,7 +61,7 @@ query getUsers(
 			}
 		}
 	}
-	users_summary_view_aggregate(where: $where) {
+	users_summary_view_aggregate(where: $where) @include(if: $includeCount) {
 		aggregate {
 			count
 		}

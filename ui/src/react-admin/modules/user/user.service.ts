@@ -45,7 +45,8 @@ export class UserService {
 		sortOrder: AvoSearchOrderDirection,
 		tableColumnDataType: string,
 		// biome-ignore lint/suspicious/noExplicitAny: todo
-		where: any = {}
+		where: any = {},
+		includeCount = true
 	): Promise<[AvoUserCommonUser[], number]> {
 		try {
 			return fetchWithLogoutJson(UserService.getBaseUrl(), {
@@ -57,6 +58,7 @@ export class UserService {
 					sortOrder,
 					tableColumnDataType,
 					where: JSON.stringify(where),
+					includeCount,
 				}),
 			});
 		} catch (err) {
