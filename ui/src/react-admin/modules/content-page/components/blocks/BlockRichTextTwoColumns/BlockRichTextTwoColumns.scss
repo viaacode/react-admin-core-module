@@ -4,6 +4,13 @@
   .c-rich-text-editor__content {
     margin: 0 auto;
 
+    // The trimmed first line below sticks out above its box: the dots on the i and j and the accents
+    // on capitals are higher than the capital letters. The default overflow: auto of the rich text
+    // content would clip those, so contain the margins of the children with flow-root instead.
+    // https://meemoo.atlassian.net/browse/AVO-4173
+    display: flow-root;
+    overflow: visible;
+
     // Ensure image and first paragraph are aligned vertically
     // https://meemoo.atlassian.net/browse/ARC-4005
     // Applies to any element type (paragraph, heading, list, blockquote, ...)
@@ -17,8 +24,8 @@
 	  // But support should grow fast, and not supporting this has a graceful fallback,
 	  // where the alignment of image and text isn't perfect
       // Skip it when the first line holds an inline image: the trim then cuts the line box down to
-      // the cap height of the text, and the image overflowing it gets clipped by the content's
-      // overflow: auto. https://meemoo.atlassian.net/browse/ARC-4085
+      // the cap height of the text, and the image would stick out above the content.
+      // https://meemoo.atlassian.net/browse/ARC-4085
       &:not(:has(img)) {
         text-box: trim-start cap alphabetic;
       }
