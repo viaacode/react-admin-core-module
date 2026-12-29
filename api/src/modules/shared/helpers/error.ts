@@ -1,7 +1,21 @@
 import { randomUUID as uuid } from 'node:crypto';
 import util from 'node:util';
 
+import { HttpStatus } from '@nestjs/common';
+
 import { omitByDeep } from './omit-by-deep';
+
+/**
+ * Get the http status for an error that wraps another error
+ * Timeouts keep their 504 status, so the client can tell them apart from other errors. All other errors become a 500
+ */
+// biome-ignore lint/suspicious/noExplicitAny: error can be any type
+export function getHttpStatusForWrappedError(innerException: any): number {
+	const innerStatus = innerException?.statusCode ?? innerException?.status;
+	return innerStatus === HttpStatus.GATEWAY_TIMEOUT
+		? HttpStatus.GATEWAY_TIMEOUT
+		: HttpStatus.INTERNAL_SERVER_ERROR;
+}
 
 export class CustomError {
 	public message: string;
@@ -21,7 +35,7 @@ export class CustomError {
 		innerException: any = null,
 		// biome-ignore lint/suspicious/noExplicitAny: todo
 		additionalInfo: any = null,
-		httpStatusCode: number = 500
+		httpStatusCode: number = getHttpStatusForWrappedError(innerException)
 	) {
 		this.message = message;
 		this.innerException = innerException;

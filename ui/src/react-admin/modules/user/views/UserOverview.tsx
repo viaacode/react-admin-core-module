@@ -31,6 +31,7 @@ import { ErrorView } from '~shared/components/error/ErrorView';
 import type { FilterableColumn } from '~shared/components/FilterTable/FilterTable';
 import { CustomError } from '~shared/helpers/custom-error';
 import { isHetArchief } from '~shared/helpers/is-hetarchief';
+import { isTimeoutError } from '~shared/helpers/is-timeout-error';
 import { navigate } from '~shared/helpers/routing/link';
 import { setSelectedCheckboxes } from '~shared/helpers/set-selected-checkboxes';
 import { showToast } from '~shared/helpers/show-toast';
@@ -155,7 +156,7 @@ export const UserOverview: FC<UserOverviewProps> = ({ customFormatDate }) => {
 	const {
 		data: profiles,
 		isLoading: isLoadingProfiles,
-		isError: isErrorProfiles,
+		error: profilesError,
 		refetch: refetchProfiles,
 	} = useGetProfiles({
 		page: tableState?.page || 0,
@@ -168,7 +169,7 @@ export const UserOverview: FC<UserOverviewProps> = ({ customFormatDate }) => {
 	const {
 		data: profileCount,
 		isLoading: isLoadingProfileCount,
-		isError: isErrorProfileCount,
+		error: profileCountError,
 		refetch: refetchProfileCount,
 	} = useGetProfilesCount(overviewWhere);
 
@@ -385,9 +386,14 @@ export const UserOverview: FC<UserOverviewProps> = ({ customFormatDate }) => {
 					searchTextPlaceholder={tText(
 						'admin/users/views/user-overview___zoek-op-naam-email-alias'
 					)}
-					noContentMatchingFiltersMessage={tText(
-						'admin/users/views/user-overview___er-zijn-geen-gebruikers-doe-voldoen-aan-de-opgegeven-filters'
-					)}
+					noContentMatchingFiltersMessage={
+						// After a timeout we don't know if there are matching users
+						profilesError
+							? ''
+							: tText(
+									'admin/users/views/user-overview___er-zijn-geen-gebruikers-doe-voldoen-aan-de-opgegeven-filters'
+								)
+					}
 					itemsPerPage={USERS_PER_PAGE}
 					onTableStateChanged={(newState) => {
 						if (!isEqual(newState, tableState)) {
@@ -507,7 +513,11 @@ export const UserOverview: FC<UserOverviewProps> = ({ customFormatDate }) => {
 		);
 	};
 
-	if (isErrorProfiles || isErrorProfileCount) {
+	// Keep showing the table after a timeout, so the user can try another search. fetchWithLogout already shows a toast
+	const hasNonTimeoutError = [profilesError, profileCountError].some(
+		(error) => error && !isTimeoutError(error)
+	);
+	if (hasNonTimeoutError) {
 		return (
 			<ErrorView
 				message={tHtml(

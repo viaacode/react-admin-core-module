@@ -1,7 +1,15 @@
+import { AdminConfigManager } from '~core/config/config.class';
+import { ToastType } from '~core/config/config.types';
 import { isServerSideRendering } from '~shared/helpers/routing/is-server-side-rendering.ts';
+import { showToast } from '~shared/helpers/show-toast';
+import { tText } from '~shared/helpers/translation-functions';
 import { CustomError } from './custom-error';
 
 const AVO_LAST_RELOAD_BECAUSE_UNAUTH = 'AVO_LAST_RELOAD_BECAUSE_UNAUTH';
+
+export const HTTP_STATUS_GATEWAY_TIMEOUT = 504;
+const MIN_MS_BETWEEN_TIMEOUT_TOASTS = 5000;
+let lastTimeoutToastAt: number | null = null;
 
 type FetchOptions = Omit<RequestInit, 'method'> & {
 	method: 'GET' | 'POST' | 'DELETE' | 'PUT' | 'PATCH';
@@ -34,6 +42,9 @@ export async function fetchWithLogout(
 	if (response.status === 401 && (forceLogout ?? true)) {
 		// User is no longer logged in => force them to login again
 		goToLoginBecauseOfUnauthorizedError();
+	}
+	if (response.status === HTTP_STATUS_GATEWAY_TIMEOUT) {
+		showTimeoutToast();
 	}
 	if (response.status < 200 || response.status >= 400) {
 		// biome-ignore lint/suspicious/noExplicitAny: todo
@@ -98,6 +109,30 @@ export async function fetchWithLogoutJson<ResponseType>(
 		});
 	}
 	return null; // only in case throwOnNullResponse is false/undefined will this  return null
+}
+
+/**
+ * Let the user know that the request took too long
+ * Pages often send multiple requests at once, so only show one toast when they all time out around the same time
+ */
+function showTimeoutToast() {
+	if (isServerSideRendering() || !AdminConfigManager.isConfigSet()) {
+		return;
+	}
+	if (
+		lastTimeoutToastAt !== null &&
+		Date.now() - lastTimeoutToastAt < MIN_MS_BETWEEN_TIMEOUT_TOASTS
+	) {
+		return;
+	}
+	lastTimeoutToastAt = Date.now();
+	showToast({
+		title: tText('modules/shared/helpers/fetch-with-logout___dit-duurde-te-lang'),
+		description: tText(
+			'modules/shared/helpers/fetch-with-logout___de-server-deed-er-te-lang-over-om-te-antwoorden-probeer-het-later-opnieuw-of-gebruik-een-specifiekere-zoekopdracht'
+		),
+		type: ToastType.ERROR,
+	});
 }
 
 export function goToLoginBecauseOfUnauthorizedError() {

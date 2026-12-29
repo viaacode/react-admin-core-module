@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { TypedDocumentNode } from '@graphql-typed-document-node/core';
-import { Injectable, Logger } from '@nestjs/common';
-import got, { Got, Options } from 'got';
+import { HttpStatus, Injectable, Logger } from '@nestjs/common';
+import got, { Got, Options, TimeoutError } from 'got';
 import { ASTNode } from 'graphql/language/ast';
 import { print } from 'graphql/language/printer';
 import { isString } from 'lodash';
@@ -91,14 +91,20 @@ export class DataService {
 				throw err;
 			}
 
-			const error = new CustomError('Failed to get data from database', err, {
-				requestUrl: err?.request?.requestUrl,
-				query: isString(query)
-					? query
-					: // biome-ignore lint/suspicious/noExplicitAny: any query type
-						((query as TypedDocumentNode<any, any>)?.definitions?.[0] as any)?.name?.value,
-				variables,
-			});
+			const isTimeout = err instanceof TimeoutError;
+			const error = new CustomError(
+				isTimeout ? 'Database query timed out' : 'Failed to get data from database',
+				err,
+				{
+					requestUrl: err?.request?.requestUrl,
+					query: isString(query)
+						? query
+						: // biome-ignore lint/suspicious/noExplicitAny: any query type
+							((query as TypedDocumentNode<any, any>)?.definitions?.[0] as any)?.name?.value,
+					variables,
+				},
+				isTimeout ? HttpStatus.GATEWAY_TIMEOUT : undefined
+			);
 			throw error;
 		}
 	}
