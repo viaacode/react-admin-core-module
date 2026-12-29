@@ -1,8 +1,8 @@
-import { addPrefix } from '../shared/helpers/add-route-prefix';
 import {
 	BadRequestException,
 	Controller,
 	Get,
+	HttpException,
 	InternalServerErrorException,
 	Ip,
 	NotFoundException,
@@ -11,8 +11,9 @@ import {
 	UseGuards,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-
 import { LoggedInGuard } from '../shared/guards/logged-in.guard';
+import { addPrefix } from '../shared/helpers/add-route-prefix';
+import { getHttpStatusForWrappedError } from '../shared/helpers/error';
 import { GetPlayableUrlDto } from './dto/GetPlayableUrlDto.dto';
 import { PlayerTokenOptions } from './player-ticket.types';
 import { PlayerTicketService } from './services/player-ticket.service';
@@ -132,14 +133,17 @@ export class PlayerTicketController {
 				startTime: options.startTime || objectInfo.startTime,
 			});
 		} catch (err) {
-			throw new InternalServerErrorException({
-				message: 'Failed to get player ticket',
-				innerException: err,
-				additionalInfo: {
-					externalId,
-					options,
+			throw new HttpException(
+				{
+					message: 'Failed to get player ticket',
+					innerException: err,
+					additionalInfo: {
+						externalId,
+						options,
+					},
 				},
-			});
+				getHttpStatusForWrappedError(err)
+			);
 		}
 	}
 

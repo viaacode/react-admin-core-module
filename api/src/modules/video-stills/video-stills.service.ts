@@ -1,4 +1,4 @@
-import { Injectable, InternalServerErrorException, Logger } from '@nestjs/common';
+import { HttpException, Injectable, Logger } from '@nestjs/common';
 import type { AvoStillsStillInfo } from '@viaa/avo2-types';
 import * as promiseUtils from 'blend-promise-utils';
 import got from 'got';
@@ -6,7 +6,7 @@ import { find, isNil, last } from 'lodash';
 import { MediahavenService } from '../mediahaven/services/mediahaven.service';
 import { PlayerTicketService } from '../player-ticket';
 import { toMilliseconds } from '../shared/helpers/duration';
-import { CustomError } from '../shared/helpers/error';
+import { CustomError, getHttpStatusForWrappedError } from '../shared/helpers/error';
 import { DEFAULT_AUDIO_STILL } from './video-stills.consts';
 import {
 	FailedObjectNameInfo,
@@ -166,13 +166,16 @@ export class VideoStillsService {
 				}
 			);
 		} catch (err) {
-			throw new InternalServerErrorException({
-				message: 'Failed to get stills in video stills controller',
-				innerException: err,
-				additionalInfo: {
-					stillRequests,
+			throw new HttpException(
+				{
+					message: 'Failed to get stills in video stills controller',
+					innerException: err,
+					additionalInfo: {
+						stillRequests,
+					},
 				},
-			});
+				getHttpStatusForWrappedError(err)
+			);
 		}
 	}
 

@@ -1071,6 +1071,8 @@
   "modules/shared/components/filter-table/filter-table___zoekveld-checkbox-filter-aria-label": "zoekveld checkbox filter",
   "modules/shared/consts/language-names___engels": "Engels",
   "modules/shared/consts/language-names___nederlands": "Nederlands",
+  "modules/shared/helpers/fetch-with-logout___de-server-deed-er-te-lang-over-om-te-antwoorden-probeer-het-later-opnieuw-of-gebruik-een-specifiekere-zoekopdracht": "De server deed er te lang over om te antwoorden. Probeer het later opnieuw of gebruik een specifiekere zoekopdracht.",
+  "modules/shared/helpers/fetch-with-logout___dit-duurde-te-lang": "Dit duurde te lang",
   "modules/shared/hooks/use-business-category___error": "Error",
   "modules/shared/hooks/use-companies___error": "Error",
   "modules/shared/hooks/use-education-levels___error": "Error",

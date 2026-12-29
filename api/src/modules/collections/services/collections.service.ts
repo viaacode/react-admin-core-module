@@ -1,4 +1,4 @@
-import { forwardRef, Inject, InternalServerErrorException } from '@nestjs/common';
+import { forwardRef, HttpException, Inject } from '@nestjs/common';
 import type { AvoCollectionCollection } from '@viaa/avo2-types';
 import { DataService } from '../../data';
 import {
@@ -12,6 +12,7 @@ import {
 	type GetPublicCollectionsQuery,
 	type GetPublicCollectionsQueryVariables,
 } from '../../shared/generated/graphql-db-types-avo';
+import { getHttpStatusForWrappedError } from '../../shared/helpers/error';
 import { isUuid } from '../../shared/helpers/uuid';
 import { ContentTypeNumber } from '../collections.types';
 
@@ -38,14 +39,17 @@ export class CollectionsService {
 
 			return (response.app_collections || []) as AvoCollectionCollection[];
 		} catch (err) {
-			throw new InternalServerErrorException({
-				message: 'Het ophalen van de collecties is mislukt.',
-				innerException: err,
-				additionalInfo: {
-					query: 'GET_PUBLIC_COLLECTIONS',
-					variables: { limit },
+			throw new HttpException(
+				{
+					message: 'Het ophalen van de collecties is mislukt.',
+					innerException: err,
+					additionalInfo: {
+						query: 'GET_PUBLIC_COLLECTIONS',
+						variables: { limit },
+					},
 				},
-			});
+				getHttpStatusForWrappedError(err)
+			);
 		}
 	}
 
@@ -79,14 +83,17 @@ export class CollectionsService {
 			);
 			return response.app_collections as AvoCollectionCollection[];
 		} catch (err) {
-			throw new InternalServerErrorException({
-				message: 'Failed to fetch collections or bundles',
-				innerException: err,
-				additionalInfo: {
-					query: 'GET_PUBLIC_COLLECTIONS_BY_ID or GET_PUBLIC_COLLECTIONS_BY_TITLE',
-					variables: { titleOrId, isCollection, limit },
+			throw new HttpException(
+				{
+					message: 'Failed to fetch collections or bundles',
+					innerException: err,
+					additionalInfo: {
+						query: 'GET_PUBLIC_COLLECTIONS_BY_ID or GET_PUBLIC_COLLECTIONS_BY_TITLE',
+						variables: { titleOrId, isCollection, limit },
+					},
 				},
-			});
+				getHttpStatusForWrappedError(err)
+			);
 		}
 	}
 
