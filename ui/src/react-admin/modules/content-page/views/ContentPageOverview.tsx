@@ -43,6 +43,7 @@ import {
 import { formatDateString } from '~shared/helpers/formatters/date';
 import { isAvo } from '~shared/helpers/is-avo';
 import { isHetArchief } from '~shared/helpers/is-hetarchief';
+import { isTimeoutError } from '~shared/helpers/is-timeout-error';
 import { buildLink, navigateToAbsoluteOrRelativeUrl } from '~shared/helpers/routing/link';
 import { setSelectedCheckboxes } from '~shared/helpers/set-selected-checkboxes';
 import { showToast } from '~shared/helpers/show-toast';
@@ -279,7 +280,7 @@ export const ContentPageOverview: FC = () => {
 	const {
 		data: contentPageResponse,
 		isLoading,
-		isError,
+		error: contentPagesError,
 		refetch: refetchContentPages,
 	} = useGetContentPages({
 		page: tableState.page || 0,
@@ -618,9 +619,14 @@ export const ContentPageOverview: FC = () => {
 					searchTextPlaceholder={tText(
 						'admin/content/views/content-overview___zoeken-op-auteur-titel-rol'
 					)}
-					noContentMatchingFiltersMessage={tText(
-						'admin/content/views/content-overview___er-is-geen-content-gevonden-die-voldoen-aan-uw-filters'
-					)}
+					noContentMatchingFiltersMessage={
+						// After a timeout we don't know if there are matching content pages
+						contentPagesError
+							? ''
+							: tText(
+									'admin/content/views/content-overview___er-is-geen-content-gevonden-die-voldoen-aan-uw-filters'
+								)
+					}
 					renderNoResults={renderNoResults}
 					// biome-ignore lint/suspicious/noExplicitAny: todo
 					renderCell={renderTableCell as any}
@@ -663,7 +669,8 @@ export const ContentPageOverview: FC = () => {
 		);
 	};
 
-	if (isError) {
+	// Keep showing the table after a timeout, so the user can try another search. fetchWithLogout already shows a toast
+	if (contentPagesError && !isTimeoutError(contentPagesError)) {
 		return (
 			<ErrorView
 				message={tHtml(
