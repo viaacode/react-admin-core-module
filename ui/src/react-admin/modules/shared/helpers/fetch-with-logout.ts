@@ -7,7 +7,7 @@ import { CustomError } from './custom-error';
 
 const AVO_LAST_RELOAD_BECAUSE_UNAUTH = 'AVO_LAST_RELOAD_BECAUSE_UNAUTH';
 
-const HTTP_STATUS_GATEWAY_TIMEOUT = 504;
+export const HTTP_STATUS_GATEWAY_TIMEOUT = 504;
 const MIN_MS_BETWEEN_TIMEOUT_TOASTS = 5000;
 let lastTimeoutToastAt: number | null = null;
 
