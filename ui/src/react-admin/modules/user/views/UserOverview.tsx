@@ -19,6 +19,7 @@ import {
 	renderUserOverviewTableCellText,
 } from '~modules/user/helpers/render-user-overview-table-cells';
 import { useGetProfiles } from '~modules/user/hooks/use-get-profiles';
+import { useGetProfilesCount } from '~modules/user/hooks/use-get-profiles-count';
 import { GET_USER_BULK_ACTIONS, GET_USER_OVERVIEW_TABLE_COLS } from '~modules/user/user.consts';
 import { UserService } from '~modules/user/user.service';
 import { useUserGroupOptions } from '~modules/user-group/hooks/useUserGroupOptions';
@@ -150,8 +151,9 @@ export const UserOverview: FC<UserOverviewProps> = ({ customFormatDate }) => {
 		return column?.dataType || '';
 	}, [tableState, columns]);
 
+	const overviewWhere = generateWhereObject(getFilters(tableState), false);
 	const {
-		data: profilesResponse,
+		data: profiles,
 		isLoading: isLoadingProfiles,
 		isError: isErrorProfiles,
 		refetch: refetchProfiles,
@@ -160,11 +162,19 @@ export const UserOverview: FC<UserOverviewProps> = ({ customFormatDate }) => {
 		sortColumn: (tableState?.sort_column || 'last_access_at') as UserOverviewTableCol,
 		sortOrder: tableState?.sort_order || AvoSearchOrderDirection.DESC,
 		tableColumnDataType: getColumnType(),
-		where: generateWhereObject(getFilters(tableState), false),
+		where: overviewWhere,
 		itemsPerPage: USERS_PER_PAGE,
 	});
-	const profiles = profilesResponse?.[0] || null;
-	const profileCount = profilesResponse?.[1] || null;
+	const {
+		data: profileCount,
+		isLoading: isLoadingProfileCount,
+		isError: isErrorProfileCount,
+		refetch: refetchProfileCount,
+	} = useGetProfilesCount(overviewWhere);
+
+	const refetchProfilesAndCount = async () => {
+		await Promise.all([refetchProfiles(), refetchProfileCount()]);
+	};
 
 	const bulkChangeSubjects = async (addOrRemove: AddOrRemove, subjects: string[]) => {
 		try {
@@ -260,7 +270,7 @@ export const UserOverview: FC<UserOverviewProps> = ({ customFormatDate }) => {
 				blockOrUnblock,
 				false // TODO sync sendEmail feature
 			);
-			await refetchProfiles();
+			await refetchProfilesAndCount();
 			showToast({
 				title: tText('modules/user/views/user-overview___success'),
 				description: blockOrUnblock
@@ -385,7 +395,7 @@ export const UserOverview: FC<UserOverviewProps> = ({ customFormatDate }) => {
 						}
 					}}
 					renderNoResults={renderNoResults}
-					isLoading={isLoading || isLoadingProfiles}
+					isLoading={isLoading || isLoadingProfiles || isLoadingProfileCount}
 					showCheckboxes={!!bulkActions.length}
 					selectedItemIds={selectedProfileIds}
 					onSelectionChanged={setSelectedProfileIds as (ids: ReactText[]) => void}
@@ -406,7 +416,7 @@ export const UserOverview: FC<UserOverviewProps> = ({ customFormatDate }) => {
 					selectedProfileIds={selectedProfileIds}
 					isOpen={usersDeleteModalOpen}
 					onClose={() => setUsersDeleteModalOpen(false)}
-					deleteCallback={refetchProfiles}
+					deleteCallback={refetchProfilesAndCount}
 				/>
 				<AddOrRemoveLinkedElementsModal
 					title={tText('admin/users/views/user-overview___vakken-aanpassen')}
@@ -448,15 +458,7 @@ export const UserOverview: FC<UserOverviewProps> = ({ customFormatDate }) => {
 								getFilters(tableState),
 								exportType === UserBulkAction.EXPORT_SELECTION
 							) || {};
-						const response = await UserService.getProfiles(
-							0,
-							0,
-							(tableState?.sort_column || 'last_access_at') as UserOverviewTableCol,
-							tableState?.sort_order || AvoSearchOrderDirection.DESC,
-							getColumnType(),
-							where
-						);
-						return response[1];
+						return UserService.getProfilesCount(where);
 					}}
 					fetchMoreItems={async (offset: number, limit: number) => {
 						// Export all rows matching the current filters, or only the selected rows
@@ -465,7 +467,7 @@ export const UserOverview: FC<UserOverviewProps> = ({ customFormatDate }) => {
 								getFilters(tableState),
 								exportType === UserBulkAction.EXPORT_SELECTION
 							) || {};
-						const response = await UserService.getProfiles(
+						return UserService.getProfiles(
 							offset,
 							limit,
 							// Sort on a value that never changes: when sorting on eg last access, users that log in during
@@ -473,11 +475,8 @@ export const UserOverview: FC<UserOverviewProps> = ({ customFormatDate }) => {
 							'profileId',
 							AvoSearchOrderDirection.ASC,
 							'string',
-							where,
-							// The total was already fetched by fetchTotalItems
-							false
+							where
 						);
-						return response[0];
 					}}
 					// biome-ignore lint/suspicious/noExplicitAny: todo
 					renderValue={(value: any, columnId: string) =>
@@ -508,7 +507,7 @@ export const UserOverview: FC<UserOverviewProps> = ({ customFormatDate }) => {
 		);
 	};
 
-	if (isErrorProfiles) {
+	if (isErrorProfiles || isErrorProfileCount) {
 		return (
 			<ErrorView
 				message={tHtml(

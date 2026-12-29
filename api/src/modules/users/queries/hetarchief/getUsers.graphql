@@ -3,7 +3,6 @@ query getUsers(
 	$limit: Int!
 	$orderBy: [users_profile_order_by!]!
 	$where: users_profile_bool_exp!
-	$includeCount: Boolean!
 ) {
 	users_profile(offset: $offset, limit: $limit, order_by: $orderBy, where: $where) {
 		id
@@ -29,11 +28,6 @@ query getUsers(
 			skos_pref_label
 			foaf_homepage
 			ha_org_has_logo
-		}
-	}
-	users_profile_aggregate(where: $where) @include(if: $includeCount) {
-		aggregate {
-			count
 		}
 	}
 }

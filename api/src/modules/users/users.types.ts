@@ -12,7 +12,10 @@ export interface QueryProfilesBody {
 	sortOrder: AvoSearchOrderDirection;
 	tableColumnDataType: string;
 	where: string;
-	includeCount?: boolean;
+}
+
+export interface CountProfilesBody {
+	where: string;
 }
 
 export type UserOverviewTableCol =
