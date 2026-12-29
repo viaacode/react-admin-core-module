@@ -30,9 +30,4 @@ query getUsers(
 			ha_org_has_logo
 		}
 	}
-	users_profile_aggregate(where: $where) {
-		aggregate {
-			count
-		}
-	}
 }

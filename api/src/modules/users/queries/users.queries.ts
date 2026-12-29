@@ -12,6 +12,9 @@ import {
 	GetProfileNamesDocument as GetProfileNamesDocumentAvo,
 	type GetProfileNamesQuery as GetProfileNamesQueryAvo,
 	type GetProfileNamesQueryVariables as GetProfileNamesQueryVariablesAvo,
+	GetUsersCountDocument as GetUsersCountDocumentAvo,
+	type GetUsersCountQuery as GetUsersCountQueryAvo,
+	type GetUsersCountQueryVariables as GetUsersCountQueryVariablesAvo,
 	GetUsersDocument as GetUsersDocumentAvo,
 	type GetUsersQuery as GetUsersQueryAvo,
 	type GetUsersQueryVariables as GetUsersQueryVariablesAvo,
@@ -29,6 +32,9 @@ import {
 	GetProfileNamesDocument as GetProfileNamesDocumentHetArchief,
 	type GetProfileNamesQuery as GetProfileNamesQueryHetArchief,
 	type GetProfileNamesQueryVariables as GetProfileNamesQueryVariablesHetArchief,
+	GetUsersCountDocument as GetUsersCountDocumentHetArchief,
+	type GetUsersCountQuery as GetUsersCountQueryHetArchief,
+	type GetUsersCountQueryVariables as GetUsersCountQueryVariablesHetArchief,
 	GetUsersDocument as GetUsersDocumentHetArchief,
 	type GetUsersQuery as GetUsersQueryHetArchief,
 	type GetUsersQueryVariables as GetUsersQueryVariablesHetArchief,
@@ -44,6 +50,9 @@ export type UserQueryTypes = {
 	GetUsersQueryAvo: GetUsersQueryAvo;
 	GetUsersQueryHetArchief: GetUsersQueryHetArchief;
 	GetUsersQuery: GetUsersQueryAvo | GetUsersQueryHetArchief;
+	GetUsersCountQueryAvo: GetUsersCountQueryAvo;
+	GetUsersCountQueryHetArchief: GetUsersCountQueryHetArchief;
+	GetUsersCountQuery: GetUsersCountQueryAvo | GetUsersCountQueryHetArchief;
 	GetIdpsQueryAvo: GetIdpsQueryAvo;
 	GetIdpsQueryHetArchief: GetIdpsQueryHetArchief;
 	GetIdpsQuery: GetIdpsQueryAvo | GetIdpsQueryHetArchief;
@@ -58,6 +67,11 @@ export type UserQueryTypes = {
 	GetUsersQueryVariablesAvo: GetUsersQueryVariablesAvo;
 	GetUsersQueryVariablesHetArchief: GetUsersQueryVariablesHetArchief;
 	GetUsersQueryVariables: GetUsersQueryVariablesAvo | GetUsersQueryVariablesHetArchief;
+	GetUsersCountQueryVariablesAvo: GetUsersCountQueryVariablesAvo;
+	GetUsersCountQueryVariablesHetArchief: GetUsersCountQueryVariablesHetArchief;
+	GetUsersCountQueryVariables:
+		| GetUsersCountQueryVariablesAvo
+		| GetUsersCountQueryVariablesHetArchief;
 	GetIdpsQueryVariablesAvo: GetIdpsQueryVariablesAvo;
 	GetIdpsQueryVariablesHetArchief: GetIdpsQueryVariablesHetArchief;
 	GetIdpsQueryVariables: GetIdpsQueryVariablesAvo | GetIdpsQueryVariablesHetArchief;
@@ -79,6 +93,7 @@ export type UserQueryTypes = {
 type UserQueries = {
 	GetProfileNamesDocument: TypedDocumentNode<any, any>;
 	GetUsersDocument: TypedDocumentNode<any, any>;
+	GetUsersCountDocument: TypedDocumentNode<any, any>;
 	GetIdpsDocument: TypedDocumentNode<any, any>;
 	GetProfileIdsDocument: TypedDocumentNode<any, any>;
 	SearchProfileNamesDocument: TypedDocumentNode<any, any>;
@@ -88,6 +103,7 @@ export const USER_QUERIES: Record<AvoCoreDatabaseType, UserQueries> = {
 	[AvoCoreDatabaseType.avo]: {
 		GetProfileNamesDocument: GetProfileNamesDocumentAvo,
 		GetUsersDocument: GetUsersDocumentAvo,
+		GetUsersCountDocument: GetUsersCountDocumentAvo,
 		GetIdpsDocument: GetIdpsDocumentAvo,
 		GetProfileIdsDocument: GetProfileIdsDocumentAvo,
 		SearchProfileNamesDocument: SearchProfileNamesDocumentAvo,
@@ -95,6 +111,7 @@ export const USER_QUERIES: Record<AvoCoreDatabaseType, UserQueries> = {
 	[AvoCoreDatabaseType.hetArchief]: {
 		GetProfileNamesDocument: GetProfileNamesDocumentHetArchief,
 		GetUsersDocument: GetUsersDocumentHetArchief,
+		GetUsersCountDocument: GetUsersCountDocumentHetArchief,
 		GetIdpsDocument: GetIdpsDocumentHetArchief,
 		GetProfileIdsDocument: GetProfileIdsDocumentHetArchief,
 		SearchProfileNamesDocument: SearchProfileNamesDocumentHetArchief,

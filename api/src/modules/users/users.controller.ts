@@ -21,7 +21,12 @@ import { RequireAnyPermissions } from '../shared/decorators/require-any-permissi
 import { addPrefix } from '../shared/helpers/add-route-prefix';
 
 import { UsersService } from './users.service';
-import type { DeleteContentCounts, QueryProfilesBody, UserOverviewTableCol } from './users.types';
+import type {
+	CountProfilesBody,
+	DeleteContentCounts,
+	QueryProfilesBody,
+	UserOverviewTableCol,
+} from './users.types';
 
 @ApiTags('Users')
 @Controller(addPrefix(process, 'users'))
@@ -54,7 +59,7 @@ export class UsersController {
 		@Query('sortOrder') sortOrder: AvoSearchOrderDirection,
 		@Query('tableColumnDataType') tableColumnDataType: string,
 		@Query('where') where = '{}'
-	): Promise<[AvoUserCommonUser[], number]> {
+	): Promise<AvoUserCommonUser[]> {
 		return this.usersService.getProfiles(
 			parseInt(offset || '0', 10),
 			parseInt(limit || '50', 10),
@@ -72,7 +77,7 @@ export class UsersController {
 		PermissionName.EDIT_ANY_COLLECTIONS,
 		PermissionName.VIEW_USERS_IN_SAME_COMPANY
 	)
-	async getProfilesPost(@Body() body: QueryProfilesBody): Promise<[AvoUserCommonUser[], number]> {
+	async getProfilesPost(@Body() body: QueryProfilesBody): Promise<AvoUserCommonUser[]> {
 		return this.usersService.getProfiles(
 			parseInt(body.offset || '0', 10),
 			parseInt(body.limit || '50', 10),
@@ -81,6 +86,17 @@ export class UsersController {
 			body.tableColumnDataType,
 			JSON.parse(body.where)
 		);
+	}
+
+	@Post('count')
+	@RequireAnyPermissions(
+		PermissionName.VIEW_USERS,
+		PermissionName.EDIT_ANY_USER,
+		PermissionName.EDIT_ANY_COLLECTIONS,
+		PermissionName.VIEW_USERS_IN_SAME_COMPANY
+	)
+	async getProfilesCount(@Body() body: CountProfilesBody): Promise<number> {
+		return this.usersService.getProfilesCount(JSON.parse(body.where));
 	}
 
 	@Get('names')

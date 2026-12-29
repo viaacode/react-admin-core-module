@@ -35,6 +35,7 @@ interface ExportAllToCsvModalProps {
 	columns: { label: string; id: string }[];
 	exportFileName: string;
 	itemsPerRequest?: number;
+	parallelRequests?: number;
 }
 
 export const ExportAllToCsvModal: FunctionComponent<ExportAllToCsvModalProps> = ({
@@ -49,6 +50,7 @@ export const ExportAllToCsvModal: FunctionComponent<ExportAllToCsvModalProps> = 
 	columns,
 	exportFileName,
 	itemsPerRequest = ITEMS_PER_REQUEST,
+	parallelRequests = PARALLEL_REQUESTS,
 }) => {
 	const abortRef = React.useRef(false);
 
@@ -130,7 +132,7 @@ export const ExportAllToCsvModal: FunctionComponent<ExportAllToCsvModalProps> = 
 			let downloadedItemsCount = 0;
 			await mapLimit(
 				times(Math.ceil(totalItems / itemsPerRequest)),
-				PARALLEL_REQUESTS,
+				parallelRequests,
 				async (offset) => {
 					// Retry the fetchMoreItems call until it succeeds
 					const newItems = await retryPromise(
@@ -157,6 +159,7 @@ export const ExportAllToCsvModal: FunctionComponent<ExportAllToCsvModalProps> = 
 	}, [
 		fetchTotalItems,
 		itemsPerRequest,
+		parallelRequests,
 		convertDownloadedItemsToCsvBlob,
 		fetchMoreItems,
 		resetModal,

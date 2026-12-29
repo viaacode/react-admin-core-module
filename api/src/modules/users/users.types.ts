@@ -14,6 +14,10 @@ export interface QueryProfilesBody {
 	where: string;
 }
 
+export interface CountProfilesBody {
+	where: string;
+}
+
 export type UserOverviewTableCol =
 	| 'profileId'
 	| 'firstName'

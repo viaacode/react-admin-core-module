@@ -1,0 +1,7 @@
+query getUsersCount($where: users_summary_view_bool_exp!) {
+	users_summary_view_aggregate(where: $where) {
+		aggregate {
+			count
+		}
+	}
+}

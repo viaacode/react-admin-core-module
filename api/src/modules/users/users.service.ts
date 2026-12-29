@@ -75,23 +75,15 @@ export class UsersService {
 		tableColumnDataType: string,
 		// biome-ignore lint/suspicious/noExplicitAny: todo
 		where: any = {}
-	): Promise<[AvoUserCommonUser[], number]> {
+	): Promise<AvoUserCommonUser[]> {
 		// biome-ignore lint/suspicious/noExplicitAny: todo
 		let variables: any;
 		try {
-			// Hetarchief doesn't have a is_deleted column yet
-			const whereWithoutDeleted = isHetArchief()
-				? where
-				: {
-						...where,
-						_and: [...(where?._and || []), { is_deleted: { _eq: false } }],
-					};
-
 			const query = USER_QUERIES[getDatabaseType()].GetUsersDocument;
 			variables = {
 				offset,
 				limit,
-				where: whereWithoutDeleted,
+				where: this.getWhereWithoutDeleted(where),
 				orderBy: getOrderObject(
 					sortColumn,
 					sortOrder,
@@ -122,11 +114,6 @@ export class UsersService {
 				})
 			);
 
-			const profileCount =
-				avoResponse?.users_summary_view_aggregate?.aggregate?.count ||
-				hetArchiefResponse?.users_profile_aggregate?.aggregate?.count ||
-				0;
-
 			if (!profiles) {
 				throw new CustomError('Response does not contain any profiles', null, {
 					response,
@@ -134,13 +121,53 @@ export class UsersService {
 			}
 
 			// biome-ignore lint/suspicious/noExplicitAny: todo
-			return [profiles as any[], profileCount];
+			return profiles as any[];
 		} catch (err) {
 			throw new CustomError('Failed to get profiles from the database', err, {
 				variables,
 				query: 'GET_USERS',
 			});
 		}
+	}
+
+	/**
+	 * Count all users that match the filters. Separate from getProfiles, since counting is slow and the count is the same
+	 * for every page
+	 */
+	// biome-ignore lint/suspicious/noExplicitAny: todo
+	async getProfilesCount(where: any = {}): Promise<number> {
+		const variables = { where: this.getWhereWithoutDeleted(where) };
+		try {
+			const response = await this.dataService.execute<
+				UserQueryTypes['GetUsersCountQuery'],
+				UserQueryTypes['GetUsersCountQueryVariables']
+			>(USER_QUERIES[getDatabaseType()].GetUsersCountDocument, variables);
+
+			return (
+				(response as UserQueryTypes['GetUsersCountQueryAvo'])?.users_summary_view_aggregate
+					?.aggregate?.count ||
+				(response as UserQueryTypes['GetUsersCountQueryHetArchief'])?.users_profile_aggregate
+					?.aggregate?.count ||
+				0
+			);
+		} catch (err) {
+			throw new CustomError('Failed to count the profiles in the database', err, {
+				variables,
+				query: 'GET_USERS_COUNT',
+			});
+		}
+	}
+
+	// biome-ignore lint/suspicious/noExplicitAny: todo
+	private getWhereWithoutDeleted(where: any) {
+		// Hetarchief doesn't have a is_deleted column yet
+		if (isHetArchief()) {
+			return where;
+		}
+		return {
+			...where,
+			_and: [...(where?._and || []), { is_deleted: { _eq: false } }],
+		};
 	}
 
 	async getNamesByProfileIds(profileIds: string[]): Promise<Partial<AvoUserCommonUser>[]> {

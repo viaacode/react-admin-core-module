@@ -46,7 +46,7 @@ export class UserService {
 		tableColumnDataType: string,
 		// biome-ignore lint/suspicious/noExplicitAny: todo
 		where: any = {}
-	): Promise<[AvoUserCommonUser[], number]> {
+	): Promise<AvoUserCommonUser[]> {
 		try {
 			return fetchWithLogoutJson(UserService.getBaseUrl(), {
 				method: 'POST',
@@ -66,6 +66,20 @@ export class UserService {
 				sortColumn,
 				sortOrder,
 				tableColumnDataType,
+				where,
+			});
+		}
+	}
+
+	// biome-ignore lint/suspicious/noExplicitAny: todo
+	static async getProfilesCount(where: any = {}): Promise<number> {
+		try {
+			return await fetchWithLogoutJson(`${UserService.getBaseUrl()}/count`, {
+				method: 'POST',
+				body: JSON.stringify({ where: JSON.stringify(where) }),
+			});
+		} catch (err) {
+			throw new CustomError('Failed to get the number of profiles from the server', err, {
 				where,
 			});
 		}

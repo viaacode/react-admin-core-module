@@ -60,9 +60,4 @@ query getUsers(
 			}
 		}
 	}
-	users_summary_view_aggregate(where: $where) {
-		aggregate {
-			count
-		}
-	}
 }
