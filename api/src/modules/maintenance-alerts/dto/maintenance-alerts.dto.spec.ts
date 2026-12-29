@@ -11,7 +11,7 @@ describe('MaintenanceAlertsDto', () => {
 		it('should be able to construct a MaintenanceAlertsQueryDto object', () => {
 			const maintenanceAlertsQueryDto = new MaintenanceAlertsQueryDto();
 			expect(maintenanceAlertsQueryDto).toEqual({
-				page: 1,
+				page: 0,
 				size: 10,
 				orderProp: MaintenanceAlertOrderProp.FROM_DATE,
 				orderDirection: SortDirection.desc,

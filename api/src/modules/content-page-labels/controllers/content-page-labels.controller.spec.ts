@@ -95,11 +95,11 @@ describe('ContentPageLabelsController', () => {
 				mockContentPageLabelDto,
 			]);
 
-			const contentPageLabel = await contentPageLabelsController.insertContentPageLabels([
+			const contentPageLabels = await contentPageLabelsController.insertContentPageLabels([
 				mockContentPageLabelDto,
 			]);
 
-			expect(contentPageLabel).toEqual(mockContentPageLabelDto);
+			expect(contentPageLabels).toEqual([mockContentPageLabelDto]);
 		});
 
 		// TODO: add test in which an error is thrown

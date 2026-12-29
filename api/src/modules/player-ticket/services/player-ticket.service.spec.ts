@@ -11,13 +11,19 @@ import {
 	type GetThumbnailUrlByIdQuery,
 } from '../../shared/generated/graphql-db-types-hetarchief';
 import { TestingLogger } from '../../shared/logging/test-logger';
-import { type PlayerTicket } from '../player-ticket.types';
+import { type PlayerTicket, type PlayerTicketServiceOptions } from '../player-ticket.types';
 
 import { PlayerTicketService } from './player-ticket.service';
 
 const FAKE_TICKET_SERVICE_URL = 'http://ticketservice';
 const FAKE_MEDIA_SERVICE_URL = 'http://mediaservice';
 const FAKE_HOST = 'http://localhost';
+const FAKE_PUBLIC_IP = '1.2.3.4';
+
+// The real helper sends a request to api.ipify.org
+vi.mock('../../shared/helpers/public-ip', () => ({
+	getPublicIpV4: async () => FAKE_PUBLIC_IP,
+}));
 
 const mockDataService = {
 	execute: vi.fn(),
@@ -41,6 +47,16 @@ const mockPlayerTicket: PlayerTicket = {
 		sub: '',
 	},
 };
+
+// Mock the ticket service, it only responds when the request body matches
+const mockTicketServiceRequest = (
+	path: string,
+	expectedBody: PlayerTicketServiceOptions,
+	response: PlayerTicket = mockPlayerTicket
+) =>
+	nock(FAKE_TICKET_SERVICE_URL)
+		.post(path, { ...expectedBody })
+		.reply(200, response);
 
 describe('PlayerTicketService', () => {
 	let playerTicketService: PlayerTicketService;
@@ -71,6 +87,7 @@ describe('PlayerTicketService', () => {
 
 	afterEach(() => {
 		mockDataService.execute.mockRestore();
+		nock.cleanAll();
 	});
 
 	it('services should be defined', () => {
@@ -79,7 +96,12 @@ describe('PlayerTicketService', () => {
 
 	describe('getPlayableUrl', () => {
 		it('returns a playable url', async () => {
-			nock(FAKE_TICKET_SERVICE_URL).get('/vrt/item-1').query(true).reply(200, mockPlayerTicket);
+			mockTicketServiceRequest('/vrt/item-1', {
+				app: 'hetarchief.be',
+				client: '',
+				referer: 'referer',
+				maxage: 14401,
+			});
 			const url = await playerTicketService.getPlayableUrl('vrt/item-1', {
 				referer: 'referer',
 				ip: '',
@@ -88,15 +110,12 @@ describe('PlayerTicketService', () => {
 		});
 
 		it('uses the fallback referer if none was set', async () => {
-			nock(FAKE_TICKET_SERVICE_URL)
-				.get('/vrt/item-1')
-				.query({
-					app: 'hetarchief.be',
-					client: '',
-					referer: FAKE_HOST,
-					maxage: 14401,
-				})
-				.reply(200, mockPlayerTicket);
+			mockTicketServiceRequest('/vrt/item-1', {
+				app: 'hetarchief.be',
+				client: '',
+				referer: FAKE_HOST,
+				maxage: 14401,
+			});
 			const url = await playerTicketService.getPlayableUrl('vrt/item-1', {
 				referer: undefined,
 				ip: '',
@@ -246,7 +265,12 @@ describe('PlayerTicketService', () => {
 
 	describe('getPlayerToken', () => {
 		it('returns a token for a playable item', async () => {
-			nock(FAKE_TICKET_SERVICE_URL).get('/vrt/browse.mp4').query(true).reply(200, mockPlayerTicket);
+			mockTicketServiceRequest('/vrt/browse.mp4', {
+				app: 'hetarchief.be',
+				client: '',
+				referer: 'referer',
+				maxage: 14401,
+			});
 
 			const token = await playerTicketService.getPlayerToken('vrt/browse.mp4', {
 				referer: 'referer',
@@ -257,15 +281,12 @@ describe('PlayerTicketService', () => {
 		});
 
 		it('uses the fallback referer if none was set', async () => {
-			nock(FAKE_TICKET_SERVICE_URL)
-				.get('/vrt/browse.mp4')
-				.query({
-					app: 'hetarchief.be',
-					client: '',
-					referer: FAKE_HOST,
-					maxage: 14401,
-				})
-				.reply(200, mockPlayerTicket);
+			mockTicketServiceRequest('/vrt/browse.mp4', {
+				app: 'hetarchief.be',
+				client: '',
+				referer: FAKE_HOST,
+				maxage: 14401,
+			});
 			const token = await playerTicketService.getPlayerToken('vrt/browse.mp4', {
 				referer: undefined,
 				ip: '',
@@ -275,18 +296,19 @@ describe('PlayerTicketService', () => {
 		});
 
 		it('return a 15 year token for public domain images', async () => {
-			nock(FAKE_TICKET_SERVICE_URL)
-				.get('/vrt/browse.mp4')
-				.query({
+			mockTicketServiceRequest(
+				'/vrt/browse.mp4',
+				{
 					app: 'hetarchief.be',
 					client: '',
 					referer: '',
 					maxage: 15 * 365 * 24 * 60 * 60, // 15 years
-				})
-				.reply(200, {
+				},
+				{
 					...mockPlayerTicket,
 					jwt: `${mockPlayerTicket.jwt}15j`, // Simulate a 15 year token
-				});
+				}
+			);
 			const token = await playerTicketService.getPlayerToken('vrt/browse.mp4', {
 				referer: undefined,
 				ip: '',
@@ -298,11 +320,13 @@ describe('PlayerTicketService', () => {
 
 	describe('getThumbnailToken', () => {
 		it('returns a thumbnail token', async () => {
-			// http://ticketservice//TESTBEELD/keyframes_all?app=hetarchief.be&client=78.21.19.187&referer=referer&maxage=14401
-			nock(FAKE_TICKET_SERVICE_URL)
-				.get('/TESTBEELD/keyframes_all')
-				.query(true)
-				.reply(200, mockPlayerTicket);
+			// Local ips are replaced by the public ip
+			mockTicketServiceRequest('/TESTBEELD/keyframes_all', {
+				app: 'hetarchief.be',
+				client: FAKE_PUBLIC_IP,
+				referer: 'referer',
+				maxage: 14401,
+			});
 
 			mockCacheManager.wrap.mockImplementationOnce(async (_key, fn) => {
 				return await fn();
@@ -311,7 +335,7 @@ describe('PlayerTicketService', () => {
 				referer: 'referer',
 				ip: '127.0.0.1',
 			});
-			expect(token).toEqual(mockPlayerTicket);
+			expect(token).toEqual(mockPlayerTicket.jwt);
 		});
 
 		it('throws an InternalServerErrorException on error', async () => {

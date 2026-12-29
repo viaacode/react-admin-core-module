@@ -151,22 +151,17 @@ describe('ContentPageLabelsService', () => {
 		it('should return an error when the response fails to get content page labels', async () => {
 			mockDataService.execute.mockRejectedValueOnce(getEmptyContentPageLabelsResponse());
 
-			try {
-				const response = await contentPageLabelsService.fetchContentPageLabels(
+			await expect(
+				contentPageLabelsService.fetchContentPageLabels(
 					0,
 					20,
 					'label',
 					AvoSearchOrderDirection.ASC,
 					'{}'
-				);
-				expect(response).toBeUndefined();
-				// biome-ignore lint/suspicious/noExplicitAny: error can be any type
-			} catch (error: any) {
-				expect(error).toBeDefined();
-				expect(error.response.message).toContain(
-					'Failed to get content page labels from the database'
-				);
-			}
+				)
+			).rejects.toMatchObject({
+				message: 'Failed to get content page labels from the database',
+			});
 		});
 		//TODO: add test where the database returns nothing
 	});
@@ -185,19 +180,12 @@ describe('ContentPageLabelsService', () => {
 		it('should throw an error when no content page label is found', async () => {
 			mockDataService.execute.mockResolvedValueOnce(getEmptyContentPageLabelsResponse());
 
-			try {
-				await contentPageLabelsService.fetchContentPageLabelById('unknown-id');
-				throw new Error('fetchContentPageLabelById should have thrown an error for unknown ids');
-				// biome-ignore lint/suspicious/noExplicitAny: error can be any type
-			} catch (error: any) {
-				expect(error).toBeDefined();
-				expect(error.response.message).toEqual(
-					'Failed to get content page labels from the database'
-				);
-				expect(error.response.innerException.response.message).toEqual(
-					'Response does not contain any content page labels'
-				);
-			}
+			await expect(
+				contentPageLabelsService.fetchContentPageLabelById('unknown-id')
+			).rejects.toMatchObject({
+				message: 'Failed to get content page labels from the database',
+				innerException: { message: 'Response does not contain any content page labels' },
+			});
 		});
 	});
 
@@ -225,19 +213,14 @@ describe('ContentPageLabelsService', () => {
 			};
 			mockDataService.execute.mockResolvedValueOnce(mockData);
 
-			try {
-				await contentPageLabelsService.insertContentPageLabels([new ContentPageLabelDto()]);
-				throw new Error('insertContentPageLabel should have thrown an error when null is returned');
-				// biome-ignore lint/suspicious/noExplicitAny: error can be any type
-			} catch (error: any) {
-				expect(error).toBeDefined();
-				expect(error.response.message).toEqual(
-					'Failed to insert content page label in the database'
-				);
-				expect(error.response.innerException.response.message).toEqual(
-					'Response from database does not contain the id of the inserted content page label'
-				);
-			}
+			await expect(
+				contentPageLabelsService.insertContentPageLabels([new ContentPageLabelDto()])
+			).rejects.toMatchObject({
+				message: 'Failed to insert content page labels in the database',
+				innerException: {
+					message: 'Response from database does not contain the inserted content page labels',
+				},
+			});
 		});
 	});
 
@@ -264,19 +247,15 @@ describe('ContentPageLabelsService', () => {
 			};
 			mockDataService.execute.mockResolvedValueOnce(mockData);
 
-			try {
-				await contentPageLabelsService.updateContentPageLabel(new ContentPageLabelDto());
-				throw new Error('updateContentPageLabel should have thrown an error when null is returned');
-				// biome-ignore lint/suspicious/noExplicitAny: error can be any type
-			} catch (error: any) {
-				expect(error).toBeDefined();
-				expect(error.response.message).toEqual(
-					'Failed to update content page label in the database'
-				);
-				expect(error.response.innerException.response.message).toEqual(
-					'Response from database does not contain the id of the inserted content page label'
-				);
-			}
+			await expect(
+				contentPageLabelsService.updateContentPageLabel(new ContentPageLabelDto())
+			).rejects.toMatchObject({
+				message: 'Failed to update content page label in the database',
+				innerException: {
+					message:
+						'Response from database does not contain the id of the inserted content page label',
+				},
+			});
 		});
 	});
 
@@ -295,15 +274,11 @@ describe('ContentPageLabelsService', () => {
 		it('should throw an error when failing to delete a content page label', async () => {
 			mockDataService.execute.mockRejectedValueOnce(false);
 
-			try {
-				await contentPageLabelsService.deleteContentPageLabel('unknown-id');
-				// biome-ignore lint/suspicious/noExplicitAny: error can be any type
-			} catch (error: any) {
-				expect(error).toBeDefined();
-				expect(error.response.message).toEqual(
-					'Failed to delete content page label from the database'
-				);
-			}
+			await expect(
+				contentPageLabelsService.deleteContentPageLabel('unknown-id')
+			).rejects.toMatchObject({
+				message: 'Failed to delete content page label from the database',
+			});
 		});
 	});
 

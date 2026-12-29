@@ -1,4 +1,5 @@
 import { Test, type TestingModule } from '@nestjs/testing';
+import { AvoCoreDatabaseType } from '@viaa/avo2-types';
 import { type MockInstance, vi } from 'vitest';
 
 import { Lookup_Languages_Enum } from '../../shared/generated/graphql-db-types-hetarchief';
@@ -29,6 +30,8 @@ describe('MaintenanceAlertsController', () => {
 	let maintenanceAlertsController: MaintenanceAlertsController;
 
 	beforeEach(async () => {
+		// mockUser is a hetarchief user
+		vi.stubEnv('DATABASE_APPLICATION_TYPE', AvoCoreDatabaseType.hetArchief);
 		const module: TestingModule = await Test.createTestingModule({
 			controllers: [MaintenanceAlertsController],
 			imports: [],
@@ -49,6 +52,7 @@ describe('MaintenanceAlertsController', () => {
 
 	afterEach(() => {
 		mockMaintenanceAlertsService.findAll.mockRestore();
+		vi.unstubAllEnvs();
 	});
 
 	it('should be defined', () => {
