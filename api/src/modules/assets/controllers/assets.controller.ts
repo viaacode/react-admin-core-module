@@ -4,12 +4,13 @@ import {
 	Body,
 	Controller,
 	Delete,
+	ForbiddenException,
 	forwardRef,
 	Inject,
 	InternalServerErrorException,
 	Logger,
+	NotFoundException,
 	Post,
-	UnauthorizedException,
 	UploadedFile,
 	UseGuards,
 	UseInterceptors,
@@ -183,10 +184,10 @@ export class AssetsController {
 	async deleteAsset(
 		@Body() deleteAssetDto: DeleteAssetDto,
 		@SessionUser() user: SessionUserEntity
-	): Promise<{ status: 'deleted' } | BadRequestException> {
+	): Promise<{ status: 'deleted' }> {
 		try {
 			if (!(await this.hasPermissionToDeleteAsset(deleteAssetDto.url, user))) {
-				throw new UnauthorizedException('You are not allowed to delete this file');
+				throw new ForbiddenException('You are not allowed to delete this file');
 			}
 			await this.assetsService.delete(deleteAssetDto.url);
 			await this.dataService.execute<
@@ -195,6 +196,9 @@ export class AssetsController {
 			>(DeleteContentAssetDocument, { url: deleteAssetDto.url });
 			return { status: 'deleted' };
 		} catch (err) {
+			if (err instanceof ForbiddenException || err instanceof NotFoundException) {
+				throw err;
+			}
 			const error = new InternalServerErrorException({
 				message: 'Failed to delete asset file',
 				innerException: err,
@@ -211,7 +215,7 @@ export class AssetsController {
 		const assetInfo = await this.info(url);
 		const userPermissions = user.getUser().permissions;
 		if (!assetInfo) {
-			throw new BadRequestException('The requested file was not found in the avo database');
+			throw new NotFoundException('The requested file was not found in the avo database');
 		}
 		if (assetInfo.owner_id === user.getProfileId()) {
 			return true;

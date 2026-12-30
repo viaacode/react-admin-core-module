@@ -77,6 +77,59 @@ describe('AssetsController', () => {
 	});
 
 	describe('deleteAsset', () => {
+		describe('errors', () => {
+			const otherUsersAsset = {
+				owner_id: 'other-profile-id',
+				content_asset_type_id: AvoFileUploadAssetType.PROFILE_AVATAR,
+			};
+			const deleteAsset = () =>
+				assetsController.deleteAsset(
+					{ url: mockUploadUrl },
+					new SessionUserEntity(getMockUserAvo())
+				);
+
+			afterEach(() => {
+				mockAssetsService.delete.mockClear();
+			});
+
+			// Not a 401, since the client reloads the page for those
+			it('should return a 403 when the user is not allowed to delete the asset', async () => {
+				mockDataService.execute.mockResolvedValueOnce({ app_content_assets: [otherUsersAsset] });
+
+				await expect(deleteAsset()).rejects.toMatchObject({ status: 403 });
+				expect(mockAssetsService.delete).not.toHaveBeenCalled();
+			});
+
+			it('should return a 404 when the asset does not exist', async () => {
+				mockDataService.execute.mockResolvedValueOnce({ app_content_assets: [] });
+
+				await expect(deleteAsset()).rejects.toMatchObject({ status: 404 });
+				expect(mockAssetsService.delete).not.toHaveBeenCalled();
+			});
+
+			it('should return a 500 when the asset info cannot be fetched', async () => {
+				mockDataService.execute.mockRejectedValueOnce(new Error('database error'));
+
+				await expect(deleteAsset()).rejects.toMatchObject({
+					status: 500,
+					message: 'Failed to delete asset file',
+				});
+				expect(mockAssetsService.delete).not.toHaveBeenCalled();
+			});
+
+			it('should return a 500 when the file cannot be deleted from s3', async () => {
+				mockDataService.execute.mockResolvedValueOnce({
+					app_content_assets: [{ ...otherUsersAsset, owner_id: getMockUserAvo().profile.id }],
+				});
+				mockAssetsService.delete.mockRejectedValueOnce(new Error('s3 error'));
+
+				await expect(deleteAsset()).rejects.toMatchObject({
+					status: 500,
+					message: 'Failed to delete asset file',
+				});
+			});
+		});
+
 		it('should delete asset from s3', async () => {
 			const mockUser = getMockUserAvo();
 			mockDataService.execute.mockResolvedValueOnce({
