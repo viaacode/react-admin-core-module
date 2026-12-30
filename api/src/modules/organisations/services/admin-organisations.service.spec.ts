@@ -75,13 +75,13 @@ describe('OrganisationsService', () => {
 			);
 		});
 
-		it('should return null if the organisations was not found', async () => {
+		it('should return undefined if the organisations was not found', async () => {
 			const mockData: GetOrganisationQueryAvo = {
 				shared_organisations: [],
 			};
 			mockDataService.execute.mockResolvedValueOnce(mockData);
 			const organisation: Organisation = await organisationsService.getOrganisation('or-639k481');
-			expect(organisation).toBeNull();
+			expect(organisation).toBeUndefined();
 		});
 	});
 });
