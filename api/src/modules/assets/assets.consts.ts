@@ -1,10 +1,12 @@
+export const SVG_MIME_TYPE = 'image/svg+xml';
+
 export const VALID_MIME_TYPES: string[] = [
 	// images
 	'image/png',
 	'image/gif',
 	'image/jpeg',
 	'image/jpeg',
-	'image/svg+xml',
+	SVG_MIME_TYPE,
 	'image/bmp',
 	'image/webp',
 	// videos
@@ -55,7 +57,7 @@ export const EXTENSION_TO_MIME_TYPE: Record<string, string> = {
 	gif: 'image/gif',
 	jpeg: 'image/jpeg',
 	jpg: 'image/jpeg',
-	svg: 'image/svg+xml',
+	svg: SVG_MIME_TYPE,
 	bmp: 'image/bmp',
 	webp: 'image/webp',
 	// videos

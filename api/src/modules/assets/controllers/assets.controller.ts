@@ -37,7 +37,7 @@ import { LoggedInGuard } from '../../shared/guards/logged-in.guard';
 import { addPrefix } from '../../shared/helpers/add-route-prefix';
 import { TranslationsService } from '../../translations';
 import type { SessionUserEntity } from '../../users/classes/session-user';
-import { OPTIMIZE_INTO_WEBP_FORMATS, VALID_MIME_TYPES } from '../assets.consts';
+import { OPTIMIZE_INTO_WEBP_FORMATS, SVG_MIME_TYPE, VALID_MIME_TYPES } from '../assets.consts';
 import { DeleteAssetDto } from '../dto/assets.dto';
 import { AssetsService } from '../services/assets.service';
 
@@ -98,8 +98,11 @@ export class AssetsController {
 		if (!this.isValidFileType(file)) {
 			throw new BadRequestException({
 				message: 'Invalid file extension',
-				additionalInfo: { mimetype: file.mimetype },
+				additionalInfo: { mimetype: file.mimetype, filename: file.originalname },
 			});
+		}
+		if (this.isSvg(file) && !this.isContentEditor(sessionUser)) {
+			throw new ForbiddenException('Only content editors can upload svg files');
 		}
 
 		try {
@@ -154,8 +157,34 @@ export class AssetsController {
 	// 	);
 	// }
 
-	isValidFileType(file: { mimetype: string }): boolean {
-		return VALID_MIME_TYPES.includes(file.mimetype);
+	/**
+	 * The mimetype is sent by the browser, but the asset server uses the type that belongs to the file extension.
+	 * So both have to be valid
+	 */
+	isValidFileType(file: { mimetype: string; originalname: string }): boolean {
+		return (
+			VALID_MIME_TYPES.includes(file.mimetype) &&
+			VALID_MIME_TYPES.includes(this.getStoredMimeType(file))
+		);
+	}
+
+	private getStoredMimeType(file: { mimetype: string; originalname: string }): string {
+		if (OPTIMIZE_INTO_WEBP_FORMATS.includes(file.mimetype)) {
+			// These files are converted and get a new extension, so the original extension is not used. eg: photo.jfif
+			return 'image/webp';
+		}
+		return AssetsService.getMimeTypeForKey(file.originalname);
+	}
+
+	private isSvg(file: { mimetype: string; originalname: string }): boolean {
+		return [file.mimetype, this.getStoredMimeType(file)].includes(SVG_MIME_TYPE);
+	}
+
+	private isContentEditor(user: SessionUserEntity): boolean {
+		return (
+			user.has(PermissionName.EDIT_ANY_CONTENT_PAGES) ||
+			user.has(PermissionName.EDIT_OWN_CONTENT_PAGES)
+		);
 	}
 
 	async info(url: string): Promise<GetContentAssetOwnerIdQuery['app_content_assets'][0]> {

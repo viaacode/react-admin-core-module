@@ -3,12 +3,14 @@ import {
 	AvoCoreDatabaseType,
 	AvoFileUploadAssetType,
 	type AvoFileUploadUploadAssetInfo,
+	PermissionName,
 } from '@viaa/avo2-types';
+import sharp from 'sharp';
 import { type MockInstance, vi } from 'vitest';
 import { getMockUserAvo } from '../../../mock-user';
 import { DataService } from '../../data/services/data.service';
 import { mockTranslationsService } from '../../shared/helpers/mockTranslationsService';
-import { Locale, TranslationsService } from '../../translations';
+import { TranslationsService } from '../../translations';
 import { SessionUserEntity } from '../../users/classes/session-user';
 import { AssetsService } from '../services/assets.service';
 import { AssetsController } from './assets.controller';
@@ -60,18 +62,78 @@ describe('AssetsController', () => {
 	});
 
 	describe('uploadAsset', () => {
-		it('should return the asset url', async () => {
-			mockAssetsService.uploadAndTrack.mockResolvedValueOnce(mockUploadUrl);
-
-			const response = await assetsController.uploadAsset(
-				{ originalname: 'my-asset.svg', mimetype: 'image/svg+xml' },
+		const upload = (
+			originalname: string,
+			mimetype: string,
+			permissions: PermissionName[] = [],
+			buffer?: Buffer
+		) => {
+			const user = getMockUserAvo();
+			user.profile.permissions = permissions;
+			return assetsController.uploadAsset(
+				{ originalname, mimetype, buffer },
 				{} as AvoFileUploadUploadAssetInfo,
-				// biome-ignore lint/suspicious/noExplicitAny: tests
-				{ getLanguage: () => Locale.Nl } as any
+				new SessionUserEntity(user)
 			);
+		};
 
-			expect(response).toEqual({
-				url: mockUploadUrl,
+		beforeEach(() => {
+			mockAssetsService.uploadAndTrack.mockReset();
+			mockAssetsService.uploadAndTrack.mockResolvedValue(mockUploadUrl);
+		});
+
+		it.each([PermissionName.EDIT_ANY_CONTENT_PAGES, PermissionName.EDIT_OWN_CONTENT_PAGES])(
+			'should return the asset url of an svg for users with the permission %s',
+			async (permission) => {
+				expect(await upload('my-asset.svg', 'image/svg+xml', [permission])).toEqual({
+					url: mockUploadUrl,
+				});
+			}
+		);
+
+		it.each([
+			['my-asset.svg', 'image/svg+xml'],
+			['my-asset.SVG', 'text/plain'],
+			['my-asset.txt', 'image/svg+xml'],
+		])('should refuse the svg %s (%s) for other users', async (originalname, mimetype) => {
+			await expect(upload(originalname, mimetype)).rejects.toMatchObject({ status: 403 });
+			expect(mockAssetsService.uploadAndTrack).not.toHaveBeenCalled();
+		});
+
+		it.each([
+			['my-asset.pdf', 'application/pdf'],
+			['my-asset.PDF', 'application/pdf'],
+			['my-asset.webp', 'image/webp'],
+			['my-asset.mp3', 'audio/mpeg'],
+			['my-asset.name.with.dots.txt', 'text/plain'],
+		])('should accept %s (%s) for all users', async (originalname, mimetype) => {
+			expect(await upload(originalname, mimetype)).toEqual({ url: mockUploadUrl });
+		});
+
+		it.each([
+			['my-asset.xml', 'text/plain'],
+			['my-asset.html', 'text/plain'],
+			['my-asset.svg.', 'text/plain'],
+			['my-asset', 'text/plain'],
+			['my-asset.txt', 'text/html'],
+		])('should refuse %s (%s) for all users', async (originalname, mimetype) => {
+			await expect(
+				upload(originalname, mimetype, [PermissionName.EDIT_ANY_CONTENT_PAGES])
+			).rejects.toMatchObject({ status: 400 });
+			expect(mockAssetsService.uploadAndTrack).not.toHaveBeenCalled();
+		});
+
+		it('should accept every image extension when the image is converted to webp', async () => {
+			const png = await sharp({
+				create: { width: 1, height: 1, channels: 3, background: 'red' },
+			})
+				.png()
+				.toBuffer();
+
+			expect(await upload('my-photo.jfif', 'image/jpeg', [], png)).toEqual({ url: mockUploadUrl });
+			expect(mockAssetsService.uploadAndTrack.mock.calls[0][1]).toMatchObject({
+				originalname: 'my-photo.webp',
+				mimetype: 'image/webp',
 			});
 		});
 	});
