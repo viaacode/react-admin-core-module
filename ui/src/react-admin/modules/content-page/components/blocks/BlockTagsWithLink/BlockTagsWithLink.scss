@@ -1,0 +1,29 @@
+@use "../../../../shared/styles/settings/colors" as colors;
+
+// Only used by AvO, hetarchief styles this block in its own client
+.c-block-tags-with-link--pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+
+  // Same look as the pills menu of the page overview block (TagList in avo2-components)
+  .c-block-tags-with-link__term {
+    display: block;
+    padding: 0.3rem 1.6rem;
+    border: 1px solid colors.$color-gray-150;
+    border-radius: 2.4rem;
+    background-color: colors.$white;
+    color: colors.$color-gray-700;
+  }
+
+  .c-block-tags-with-link__link {
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      .c-block-tags-with-link__term {
+        background-color: #bddee7;
+      }
+    }
+  }
+}

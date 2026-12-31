@@ -23340,6 +23340,7 @@ export enum Lookup_Enum_Content_Block_Types_Enum {
   Search = 'SEARCH',
   Spotlight = 'SPOTLIGHT',
   Subtitle = 'SUBTITLE',
+  TagsWithLinks = 'TAGS_WITH_LINKS',
   Title = 'TITLE',
   TitleImageText = 'TITLE_IMAGE_TEXT',
   TitleImageTextButton = 'TITLE_IMAGE_TEXT_BUTTON',

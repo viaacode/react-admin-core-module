@@ -596,6 +596,12 @@ export interface TagsWithLinkBlockComponentState {
 	link?: ButtonAction;
 }
 
+export type TagsWithLinkStyle = 'PILLS' | 'LINKS';
+
+export interface TagsWithLinkBlockState extends DefaultContentBlockState {
+	tagStyle?: TagsWithLinkStyle; // Only for AvO, hetarchief has one fixed style
+}
+
 export interface ThreeClickableTilesBlockComponentState {
 	title: string;
 	titleType: HeadingTypeOption;
