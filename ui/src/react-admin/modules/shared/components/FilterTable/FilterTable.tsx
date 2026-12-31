@@ -97,6 +97,8 @@ interface FilterTableProps {
 	// biome-ignore lint/suspicious/noExplicitAny: todo
 	rowKey?: string | ((row: any) => string);
 	variant?: 'bordered' | 'invisible' | 'styled';
+	/** Scroll the columns that don't fit horizontally, instead of letting the table overflow its parent */
+	horizontalScroll?: boolean;
 	isLoading?: boolean;
 	isError?: boolean;
 	defaultOrderProp?: string;
@@ -133,6 +135,7 @@ export const FilterTable: FunctionComponent<FilterTableProps> = ({
 	onRowClick,
 	rowKey = 'id',
 	variant = 'bordered',
+	horizontalScroll = false,
 	isLoading = false,
 	isError = false,
 	showPagination = true,
@@ -539,6 +542,7 @@ export const FilterTable: FunctionComponent<FilterTableProps> = ({
 						renderCell={renderCell}
 						rowKey={rowKey}
 						variant={variant}
+						horizontalScroll={horizontalScroll}
 						sortColumn={getTableState().sort_column || defaultOrderProp || undefined}
 						sortOrder={
 							((getTableState().sort_order as AvoSearchOrderDirection) ||
