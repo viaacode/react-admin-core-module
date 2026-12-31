@@ -1,8 +1,10 @@
+import { isAvo } from '~shared/helpers/is-avo';
 import { tText } from '~shared/helpers/translation-functions';
+import { AVO } from '~shared/types';
 import type {
 	ContentBlockConfig,
-	DefaultContentBlockState,
 	TagsWithLinkBlockComponentState,
+	TagsWithLinkBlockState,
 } from '../../../types/content-block.types';
 import { ContentBlockEditor, ContentBlockType } from '../../../types/content-block.types';
 
@@ -14,8 +16,10 @@ export const INITIAL_TAGS_WITH_LINK_COMPONENTS_STATE = (): TagsWithLinkBlockComp
 	},
 ];
 
-export const INITIAL_TAGS_WITH_LINK_BLOCK_STATE = (): DefaultContentBlockState =>
-	BLOCK_STATE_DEFAULTS();
+export const INITIAL_TAGS_WITH_LINK_BLOCK_STATE = (): TagsWithLinkBlockState => ({
+	...BLOCK_STATE_DEFAULTS(),
+	...(isAvo() && { tagStyle: 'PILLS' }),
+});
 
 export const TAGS_WITH_LINK_BLOCK_CONFIG = (position = 0): ContentBlockConfig => ({
 	position,
@@ -42,6 +46,30 @@ export const TAGS_WITH_LINK_BLOCK_CONFIG = (position = 0): ContentBlockConfig =>
 	},
 	block: {
 		state: INITIAL_TAGS_WITH_LINK_BLOCK_STATE(),
-		fields: BLOCK_FIELD_DEFAULTS(),
+		fields: {
+			...(isAvo() && {
+				tagStyle: {
+					label: tText('admin/content-block/helpers/generators/tags-with-link___stijl', {}, [AVO]),
+					editorType: ContentBlockEditor.Select,
+					editorProps: {
+						options: [
+							{
+								label: tText('admin/content-block/helpers/generators/tags-with-link___pills', {}, [
+									AVO,
+								]),
+								value: 'PILLS',
+							},
+							{
+								label: tText('admin/content-block/helpers/generators/tags-with-link___links', {}, [
+									AVO,
+								]),
+								value: 'LINKS',
+							},
+						],
+					},
+				},
+			}),
+			...BLOCK_FIELD_DEFAULTS(),
+		},
 	},
 });
