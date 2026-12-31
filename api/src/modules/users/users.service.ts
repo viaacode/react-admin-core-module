@@ -25,7 +25,7 @@ import { getDatabaseType } from '../shared/helpers/get-database-type';
 import { isAvo } from '../shared/helpers/is-avo';
 import { isHetArchief } from '../shared/helpers/is-hetarchief';
 import { USER_QUERIES, type UserQueryTypes } from './queries/users.queries';
-import { GET_TABLE_COLUMN_TO_DATABASE_ORDER_OBJECT } from './users.consts';
+import { GET_TABLE_COLUMN_TO_DATABASE_ORDER_OBJECT, isLtiIdp } from './users.consts';
 import { convertUserInfoToCommonUser } from './users.converters';
 import {
 	type DeleteContentCounts,
@@ -332,9 +332,9 @@ export class UsersService {
 				).map((idp) => idp.name as AvoAuthIdpType);
 			}
 
-			return ((response as UserQueryTypes['GetIdpsQueryAvo']).users_idps || []).map(
-				(idp) => idp.value as AvoAuthIdpType
-			);
+			return ((response as UserQueryTypes['GetIdpsQueryAvo']).users_idps || [])
+				.filter((idp) => !isLtiIdp(idp.value))
+				.map((idp) => idp.value as AvoAuthIdpType);
 		} catch (err) {
 			throw new CustomError('Failed to get idps from the database', err, {
 				query: 'GET_IDPS',

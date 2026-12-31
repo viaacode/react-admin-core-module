@@ -6,6 +6,12 @@ import type {
 import { isAvo } from '../shared/helpers/is-avo';
 import type { UserOverviewTableCol } from './users.types';
 
+/**
+ * The LTI_ idps are the websites on which a user views embeds (eg: LTI_BOOKWIDGETS), they do not give access to avo
+ * So they should not be shown in the user management
+ */
+export const isLtiIdp = (idp: string): boolean => idp.startsWith('LTI_');
+
 export const GET_TABLE_COLUMN_TO_DATABASE_ORDER_OBJECT = (): Partial<{
 	// biome-ignore lint/suspicious/noExplicitAny: todo
 	[columnId in UserOverviewTableCol]: (order: AvoSearchOrderDirection) => any;
