@@ -8,6 +8,7 @@ import {
 } from '../shared/generated/graphql-db-types-avo';
 import { CustomError } from '../shared/helpers/error';
 import { isUuid } from '../shared/helpers/uuid';
+import { EDITORIAL_QUALITY_LABEL } from './assignments.consts';
 
 export class AssignmentsService {
 	constructor(@Inject(forwardRef(() => DataService)) protected dataService: DataService) {
@@ -16,12 +17,25 @@ export class AssignmentsService {
 
 	public async fetchPublicAssignmentsByTitleOrId(
 		titleOrId: string | null,
-		limit: number
+		limit: number,
+		onlyEditorialWithoutDeadline = false
 	): Promise<AvoAssignmentAssignment[]> {
 		try {
 			const variables: GetPublicAssignmentsByTitleOrIdQueryVariables = {
-				title: `%${titleOrId ?? ''}%`,
-				id: isUuid(titleOrId) ? titleOrId : '00000000-0000-0000-0000-000000000000',
+				where: {
+					_or: [
+						{ title: { _ilike: `%${titleOrId ?? ''}%` } },
+						...(isUuid(titleOrId) ? [{ id: { _eq: titleOrId } }] : []),
+					],
+					is_deleted: { _eq: false },
+					is_public: { _eq: true },
+					...(onlyEditorialWithoutDeadline
+						? {
+								quality_labels: { label: { _eq: EDITORIAL_QUALITY_LABEL } },
+								deadline_at: { _is_null: true },
+							}
+						: {}),
+				},
 				limit,
 			};
 			const response = await this.dataService.execute<
@@ -34,6 +48,7 @@ export class AssignmentsService {
 			const error = new CustomError('Failed to fetch assignment by title or id', err, {
 				titleOrId,
 				limit,
+				onlyEditorialWithoutDeadline,
 				query: 'GetPublicAssignmentsByTitleOrId',
 			});
 			console.log(error);
