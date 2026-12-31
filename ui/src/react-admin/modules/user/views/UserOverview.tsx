@@ -15,6 +15,7 @@ import {
 	generateWhereObjectAvo,
 } from '~modules/user/helpers/generate-filter-where-object-users';
 import {
+	LINK_CSV_COLUMN_ID,
 	renderUserOverviewTableCellReact,
 	renderUserOverviewTableCellText,
 } from '~modules/user/helpers/render-user-overview-table-cells';
@@ -30,6 +31,7 @@ import { ExportAllToCsvModal } from '~shared/components/ExportAllToCsvModal/Expo
 import { ErrorView } from '~shared/components/error/ErrorView';
 import type { FilterableColumn } from '~shared/components/FilterTable/FilterTable';
 import { CustomError } from '~shared/helpers/custom-error';
+import { isAvo } from '~shared/helpers/is-avo';
 import { isHetArchief } from '~shared/helpers/is-hetarchief';
 import { isTimeoutError } from '~shared/helpers/is-timeout-error';
 import { navigate } from '~shared/helpers/routing/link';
@@ -42,6 +44,7 @@ import { useCompaniesWithUsers } from '~shared/hooks/useCompanies';
 import { useEducationLevels } from '~shared/hooks/useEducationLevels';
 import { useSubjects } from '~shared/hooks/useSubjects';
 import { SettingsService } from '~shared/services/settings-service/settings.service';
+import { AVO } from '~shared/types';
 import FilterTable, { getFilters } from '../../shared/components/FilterTable/FilterTable';
 import UserDeleteModal from '../components/UserDeleteModal';
 import type { UserOverviewTableCol, UserTableState } from '../user.types';
@@ -499,12 +502,23 @@ export const UserOverview: FC<UserOverviewProps> = ({ customFormatDate }) => {
 					columns={compact(
 						columns
 							.filter((column) => column.id !== 'actions')
-							.map((column) => {
+							.flatMap((column) => {
 								const label = column.label || column.tooltip;
 								if (!label) {
 									return null;
 								}
-								return { label, id: column.id };
+								const csvColumn = { label, id: column.id };
+								// The name is a link to the user detail page, except for hetarchief which has no user detail
+								if (column.id !== 'fullName' || !isAvo()) {
+									return csvColumn;
+								}
+								return [
+									csvColumn,
+									{
+										label: tText('modules/user/views/user-overview___link', {}, [AVO]),
+										id: LINK_CSV_COLUMN_ID,
+									},
+								];
 							})
 					)}
 					exportFileName={tText('modules/user/views/user-overview___gebruikers-csv')}

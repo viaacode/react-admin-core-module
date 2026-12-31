@@ -912,6 +912,7 @@
   "modules/user/views/user-overview___error": "Error",
   "modules/user/views/user-overview___exporteren-van-alle-gebruikers-naar-csv": "Exporteren van alle gebruikers naar .csv",
   "modules/user/views/user-overview___gebruikers-csv": "gebruikers.csv",
+  "modules/user/views/user-overview___link": "Link",
   "modules/user/views/user-overview___success": "Gelukt",
   "modules/user/views/user-overview___zoek-input-aria-label": "Dit is een invulveld om te zoeken in gebruikersgroepen.",
   "react-admin/modules/alerts/views/alerts-const___datum-is-verplicht": "Datum is verplicht",
