@@ -12,6 +12,7 @@ import type {
 
 import { Lookup_Languages_Enum } from '../shared/generated/graphql-db-types-hetarchief';
 
+import { isLtiIdp } from './users.consts';
 import {
 	type UserInfoCommonUserAvo,
 	type UserInfoOverviewAvo,
@@ -216,10 +217,12 @@ export function convertUserInfoToCommonUser(
 						}
 					: null,
 				idps: Object.fromEntries(
-					user.idps.map((idpMapObject) => [
-						idpMapObject.idp as unknown as AvoAuthIdpType,
-						idpMapObject.idp_user_id as string,
-					])
+					user.idps
+						.filter((idpMapObject) => !isLtiIdp(idpMapObject.idp))
+						.map((idpMapObject) => [
+							idpMapObject.idp as unknown as AvoAuthIdpType,
+							idpMapObject.idp_user_id as string,
+						])
 				),
 			};
 		}

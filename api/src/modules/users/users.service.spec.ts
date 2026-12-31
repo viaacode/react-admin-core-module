@@ -108,3 +108,27 @@ describe('users and count queries', () => {
 		});
 	});
 });
+
+describe('fetchIdps', () => {
+	const mockDataService = { execute: vi.fn() };
+	const usersService = new UsersService(mockDataService as unknown as DataService);
+
+	afterEach(() => {
+		vi.unstubAllEnvs();
+	});
+
+	it('should not return the lti idps, since those are the websites of the embeds', async () => {
+		vi.stubEnv('DATABASE_APPLICATION_TYPE', AvoCoreDatabaseType.avo);
+		mockDataService.execute.mockResolvedValue({
+			users_idps: [
+				{ value: 'HETARCHIEF' },
+				{ value: 'LTI_ANONYMOUS' },
+				{ value: 'LTI_BOOKWIDGETS' },
+				{ value: 'LTI_SMARTSCHOOL' },
+				{ value: 'SMARTSCHOOL' },
+			],
+		});
+
+		expect(await usersService.fetchIdps()).toEqual(['HETARCHIEF', 'SMARTSCHOOL']);
+	});
+});
