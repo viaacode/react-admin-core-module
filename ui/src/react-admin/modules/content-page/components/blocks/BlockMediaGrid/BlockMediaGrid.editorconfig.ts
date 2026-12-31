@@ -86,6 +86,8 @@ export const MEDIA_GRID_BLOCK_CONFIG = (position = 0): ContentBlockConfig => ({
 						'CONTENT_PAGE_EVENT_DETAIL',
 						'CONTENT_PAGE_SCREENCAST',
 					] as AvoCoreContentPickerType[],
+					// Tiles must keep working for every visitor: https://meemoo.atlassian.net/browse/AVO-3809
+					onlyEditorialAssignmentsWithoutDeadline: true,
 				},
 				fieldsToResetOnChange: ['startCuePoint', 'endCuePoint'],
 			},

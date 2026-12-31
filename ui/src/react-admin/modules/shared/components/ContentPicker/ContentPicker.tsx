@@ -44,6 +44,11 @@ export interface ContentPickerProps {
 	 * Ignored by the other picker types. See IE_OBJECT_AV_FORMATS.
 	 */
 	ieObjectFormats?: string[];
+	/**
+	 * Restrict ASSIGNMENT results to assignments made by the editors of meemoo, that have no deadline.
+	 * Ignored by the other picker types. An assignment that is already selected stays selected.
+	 */
+	onlyEditorialAssignmentsWithoutDeadline?: boolean;
 }
 
 export const ContentPicker: FunctionComponent<ContentPickerProps> = ({
@@ -56,6 +61,7 @@ export const ContentPicker: FunctionComponent<ContentPickerProps> = ({
 	hideTargetSwitch = false,
 	errors = [],
 	ieObjectFormats,
+	onlyEditorialAssignmentsWithoutDeadline,
 }) => {
 	const [testInput, setTestInput] = useState<string>('');
 
@@ -91,7 +97,8 @@ export const ContentPicker: FunctionComponent<ContentPickerProps> = ({
 					keyword,
 					20,
 					selectedType.value as AvoCoreContentPickerType,
-					ieObjectFormats
+					ieObjectFormats,
+					onlyEditorialAssignmentsWithoutDeadline
 				);
 
 				if (!hasAppliedInitialItem && value) {
@@ -129,7 +136,13 @@ export const ContentPicker: FunctionComponent<ContentPickerProps> = ({
 				return [];
 			}
 		},
-		[selectedType, hasAppliedInitialItem, value, ieObjectFormats]
+		[
+			selectedType,
+			hasAppliedInitialItem,
+			value,
+			ieObjectFormats,
+			onlyEditorialAssignmentsWithoutDeadline,
+		]
 	);
 
 	// Wait until the user stops typing, to avoid firing a search request for every keystroke
