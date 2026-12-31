@@ -36,6 +36,11 @@ const handleOptionClicked = (profileId: string) => {
 	});
 };
 
+export const LINK_CSV_COLUMN_ID = 'link';
+
+const getUserDetailLink = (commonUser: AvoUserCommonUser): string =>
+	buildLink(AdminConfigManager.getAdminRoute('ADMIN_USER_DETAIL'), { id: commonUser.profileId });
+
 export function renderUserOverviewTableCellReact(
 	tableRowCommonUser: AvoUserCommonUser,
 	columnId: UserOverviewTableCol,
@@ -56,11 +61,7 @@ export function renderUserOverviewTableCellReact(
 		case 'fullName':
 			// no user detail for archief yet
 			return isAvo() ? (
-				<Link
-					to={buildLink(AdminConfigManager.getAdminRoute('ADMIN_USER_DETAIL'), {
-						id: tableRowCommonUser.profileId,
-					})}
-				>
+				<Link to={getUserDetailLink(tableRowCommonUser)}>
 					{truncateTableValue(tableRowCommonUser?.fullName)}
 				</Link>
 			) : (
@@ -215,7 +216,7 @@ export function renderUserOverviewTableCellReact(
 
 export function renderUserOverviewTableCellText(
 	tableRowCommonUser: AvoUserCommonUser,
-	columnId: UserOverviewTableCol,
+	columnId: UserOverviewTableCol | typeof LINK_CSV_COLUMN_ID,
 	info: {
 		tableState: UserTableState;
 		customFormatDate?: (date: Date | string) => string;
@@ -230,6 +231,10 @@ export function renderUserOverviewTableCellText(
 	switch (columnId) {
 		case 'fullName':
 			return tableRowCommonUser?.fullName || '';
+
+		case LINK_CSV_COLUMN_ID:
+			// The links in the table are relative, but in a csv file they need the domain
+			return `${AdminConfigManager.getConfig().env.CLIENT_URL}${getUserDetailLink(tableRowCommonUser)}`;
 
 		case 'email':
 			return tableRowCommonUser?.email || '';
